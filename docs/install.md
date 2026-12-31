@@ -1,6 +1,6 @@
 # Install and start
 
-abracadabra is a small server on your Mac and a page in your browser. There is no ready-made download and nothing on npm yet: you run it from the code, or make the [Mac app](#the-mac-app) from it.
+abracadabra is a small server on your Mac and a page in your browser. The quickest way is the [Mac app](https://github.com/glitch-rabin/abracadabra-app/releases/latest/download/abracadabra.dmg): open the file and drag abracadabra to Applications. It is for Apple silicon and macOS 14 or newer, and it needs nothing else. The rest of this page is about running it from the code. There is nothing on npm yet.
 
 ## What you need
 
@@ -37,7 +37,7 @@ The first start on a new Mac shows a welcome: connect one agent, pick the parts 
 
 ### The Mac app
 
-The code can also make a real Mac app that carries everything, so whoever opens it needs no Terminal and no Node:
+The [download](https://github.com/glitch-rabin/abracadabra-app/releases/latest) is a real Mac app that carries everything, so it needs no Terminal and no Node. You can make the same app from the code:
 
 ```sh
 zsh mac/release.sh out

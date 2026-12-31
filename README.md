@@ -45,6 +45,10 @@ One shared memory and one brief per project. Every agent reads the same notes, s
 
 ## Install
 
+**[Download for Mac](https://github.com/glitch-rabin/abracadabra-app/releases/latest/download/abracadabra.dmg)** (Apple silicon, macOS 14 or newer). Open the file and drag abracadabra to Applications. It is signed, and Apple has checked it.
+
+### Or run it from the code
+
 You need a Mac with macOS 14 or newer, [Node](https://nodejs.org) 22 or newer, and Git.
 
 ```sh
@@ -57,7 +61,7 @@ npm run open
 It opens in your browser, signed in as you. Keep the Terminal window open: Ctrl+C stops the app and its agents. The download is about 800 MB, because the Claude Code and Codex programs come with it.
 
 > [!NOTE]
-> There is no ready-made app to download yet, and nothing on npm. Do not run a package under a name that looks like this one. To make the Mac app yourself, see [the Mac app](docs/install.md#the-mac-app).
+> There is nothing on npm. Do not run a package under a name that looks like this one. On an Intel Mac, run it from the code. To make the Mac app yourself, see [the Mac app](docs/install.md#the-mac-app).
 
 ### The first five minutes
 

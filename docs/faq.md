@@ -74,11 +74,11 @@ If code is all you do, look at T3 Code too. You can use them next to each other.
 
 ## Do I need the Mac window?
 
-No. The browser is the default. The window is an optional extra you build on your own Mac. See [install.md](install.md).
+Only if you want it. The download is an app with its own window. From the code, abracadabra opens in your browser. See [install.md](install.md).
 
 ## Is there a download?
 
-Not yet. There is no ready-made app to download and nothing on npm. You clone the code and run it, or make the Mac app from it with one line. See [install.md](install.md#the-mac-app).
+Yes, for Macs with Apple silicon: [abracadabra.dmg](https://github.com/glitch-rabin/abracadabra-app/releases/latest/download/abracadabra.dmg). It is signed, and Apple has checked it. On an Intel Mac you run it from the code. There is nothing on npm. See [install.md](install.md).
 
 ## Can agents change my files?
 
