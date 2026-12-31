@@ -1,0 +1,86 @@
+.glass-pane {
+  background: var(--glass);
+  border-radius: var(--panel-r);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shine), var(--glass-drop);
+}
+
+.glass-slab {
+  background: var(--slab-tint);
+  -webkit-backdrop-filter: var(--blur-slab);
+  backdrop-filter: var(--blur-slab);
+}
+
+.glass-float {
+  background: var(--prompt);
+  border-radius: var(--r-l);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shine), var(--glass-drop);
+}
+
+.glass-raised {
+  background: var(--glass-2);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shine), 0 4px 12px -6px rgb(0 0 0 / 0.35);
+}
+
+.glass-pop {
+  background: var(--pop);
+  border-radius: var(--panel-r);
+  -webkit-backdrop-filter: var(--blur-pop);
+  backdrop-filter: var(--blur-pop);
+  box-shadow: var(--glass-shine), var(--shadow);
+  animation: pop-in 160ms var(--ease);
+}
+
+.glass-tile {
+  border-radius: var(--r-card);
+  background: var(--tile);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.55), 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) .glass-pane {
+  background: var(--pane-tint);
+  -webkit-backdrop-filter: var(--blur-pane);
+  backdrop-filter: var(--blur-pane);
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) .glass-float {
+  background: var(--float-tint);
+  -webkit-backdrop-filter: var(--blur-float);
+  backdrop-filter: var(--blur-float);
+}
+
+/* Raised glass over a photo keeps a floor of tint, so its words stay 4.5:1 over the bright top of a sky. */
+:root[data-wallpaper]:not([data-wallpaper="none"]) .glass-raised,
+:root[data-wallpaper]:not([data-wallpaper="none"]) .btn.glass-raised { background: var(--raised-tint); }
+:root[data-wallpaper]:not([data-wallpaper="none"]) .btn.glass-raised:hover,
+:root[data-wallpaper]:not([data-wallpaper="none"]) .chooser.glass-raised:hover,
+:root[data-wallpaper]:not([data-wallpaper="none"]) .chooser.glass-raised[aria-expanded="true"] { background: color-mix(in srgb, var(--raised-tint) 82%, var(--ink) 12%); }
+:root[data-wallpaper]:not([data-wallpaper="none"]) .btn.glass-raised[aria-pressed="true"] { background: color-mix(in srgb, var(--raised-tint) 70%, var(--ink) 18%); }
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+:root[data-still] .glass-pop {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-pop {
+    animation-name: fade-in;
+  }
+}

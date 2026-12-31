@@ -1,0 +1,97 @@
+/* A single list and a reading pane in the list's own flow. */
+.wb-inbox:has(.wq-bar) { max-width: 935px; gap: 1.7rem; }
+.pi-head { gap: .55rem .8rem; margin-bottom: .8rem; }
+.pi-head small, .wq-copy small, .wq-footer small, .wq-brief small { color: var(--ink-2); }
+.pi-tools { flex-wrap: wrap; gap: .35rem; }
+.pi-inbox #work-new { color:var(--you-ink); background:var(--you); font-weight:600; }
+.pi-inbox #work-new:enabled:hover {filter:brightness(1.05)}
+.wq-bar, .wq-tabs, .wq-search, .wq-footer, .wq-links, .wq-history > summary, .wq-history li {
+  display:flex; align-items:center; gap:.5rem; min-width:0;
+}
+.wq-bar { justify-content:space-between; gap:.5rem 1rem; flex-wrap:wrap; margin-bottom:.65rem }
+.wq-bar[hidden] {display:none}
+.wq-tabs {gap:.1rem;flex-wrap:wrap}
+.wq-tabs .wb-link { color:var(--ink-2); padding:.4rem .65rem; font-weight:510; }
+.wq-tabs .wb-link[aria-pressed=true] {color:var(--ink);background:var(--selected);font-weight:600}
+.wq-tabs .wb-link span {font-size:.74rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.wq-search { border-bottom:1px solid var(--line); padding-inline:.25rem; color:var(--ink-2); }
+.wq-search input {border:none;box-shadow:none;outline:none;width:10rem;line-height:2rem;color:var(--ink);background:none;font:inherit;font-size:.81rem;min-height:2rem;}
+.wq-search:focus-within {border-color:var(--ink-2)}
+.wq-search input::placeholder,.wq-new :is(input,textarea)::placeholder,.wq-write textarea::placeholder{color:var(--ink-2)}
+.wq-copy {display:grid;gap:.2rem;min-width:0;}
+.wq-copy strong {color:var(--ink);font-weight:580}
+.pi-work:not([open]) .wq-copy > * {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pi-work[open] {background:color-mix(in srgb,var(--ink) 3.5%,transparent)}
+.pi-work[open] > summary {padding-bottom:.45rem}
+.wq-state {font-size:.76rem;white-space:nowrap;color:var(--ink-2);font-weight:530}
+.pi-work[data-state=review] .wq-state {color:var(--ink);font-weight:620}
+.pi-work[data-state=review] .wq-state::before {content:"";display:inline-block;background:var(--you);margin-right:.38rem;border-radius:50%;width:.42rem;height:.42rem;vertical-align:.08rem}
+.wq-body {padding:.4rem 1.4rem .8rem 2.14rem;display:grid;gap:.875rem;min-width:0;grid-template-columns:minmax(0,1fr)}
+.wq-brief {max-width:72ch}
+.pi-inbox .wq-body p {color:var(--ink);white-space:pre-wrap;max-height:17rem;overflow:auto;overflow-wrap:anywhere;line-height:1.55;user-select:text; -webkit-user-select:text}
+.wq-links {flex-wrap:wrap;gap:1rem;}
+.wq-links a {font-size:.8rem;color:var(--ink-2);text-decoration:underline;text-underline-offset:.18em}
+.wq-dialog.wb-dialog {width:min(30rem,calc(100% - 1.5rem));background:var(--pop);color:var(--ink)}
+.wq-delivery.wb-dialog {width:min(34rem,calc(100% - 1.5rem))}
+.wq-envelope {display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem 1.1rem;margin:1rem 0}
+.wq-envelope dt {color:var(--ink-2)}
+.wq-envelope dd {margin:0;font-weight:550;overflow-wrap:anywhere;user-select:text}
+.wq-outgoing {
+  font-size:.91rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;
+  user-select:text;-webkit-user-select:text;overflow:auto;max-height:42dvh;padding:1rem 0;margin-bottom:1rem;
+  border-block:1px solid var(--line);
+}
+.wq-new,.wq-new label,.wq-write,.wq-read {display:grid;gap:.43rem;min-width:0}
+.wq-new {gap:1rem}
+.wq-new label>span,.wq-write>span,.wq-read>strong {font-weight:570;font-size:.79rem;color:var(--ink-2)}
+.wq-new :is(input,textarea),.wq-write textarea {
+  box-sizing:border-box;display:block;width:100%;min-width:0;font:inherit;line-height:1.55;
+  padding:.65rem .78rem;resize:vertical;background:var(--slab-tint);color:var(--ink);
+  border:1px solid var(--line-strong);border-radius:10px;caret-color:var(--ink)
+}
+.wq-new :is(input,textarea):focus,.wq-write textarea:focus {outline:2px solid var(--ink-2);outline-offset:1px}
+.wq-new [role=alert]:empty {display:none}
+.wq-read,.wq-write {padding-top:.9rem;border-top:1px solid var(--line)}
+.wq-footer {justify-content:flex-end;flex-wrap:wrap}
+.wq-footer small {margin-right:auto}
+.wq-history {font-size:.75rem;color:var(--ink-2)}
+.pi-work .wq-history > summary {display:inline-flex;gap:.28rem;cursor:pointer;min-height:1.6rem;padding:0 .25rem 0 0;}
+.wq-history:not([open]) > summary .ic:first-child {transform:none}
+.wq-history[open] > summary .ic:first-child {transform:rotate(90deg)}
+.wq-history ol {padding:0 0 0 .9rem;margin:.45rem 0;max-height:11rem;overflow:auto}
+.wq-history li {justify-content:space-between;padding-block:.16rem}
+.wq-empty {border-top:1px solid var(--line);padding:1.4rem .35rem;}
+@container workbench (max-width:620px) {
+  .pi-tools {margin:0;flex-basis:100%}
+  .pi-inbox #work-new {margin-left:auto}
+  .wq-body {padding:.5rem .75rem 1rem}
+  .pi-work > summary {grid-template-columns:1rem minmax(0,1fr) auto .85rem;gap:.45rem}
+  .pi-work > summary time {display:none}
+  .pi-work > summary .ic:last-child {grid-column:4}
+  .wq-footer small {flex-basis:100%}
+  .wq-search {width:100%}
+  .wq-search input {width:100%}
+  .wq-tabs .wb-link {padding-inline:.5rem}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .pi-work[open] .wq-body {animation:queue-open .17s cubic-bezier(.16,1,.3,1)}
+  @keyframes queue-open {from {opacity:.35;transform:translateY(-3px)}}
+}
+.wq-history li {align-items:baseline}
+.wq-history li time {flex-shrink:0}
+.pi-work .wq-revision summary {display:inline-flex;gap:.25rem;padding:.25rem 0}
+.pi-work .wq-revision:not([open]) summary .ic:first-child {transform:none}
+.pi-work .wq-revision[open] summary .ic:first-child {transform:rotate(90deg)}
+.pi-work .wq-revision p {font-size:.81rem;margin-block:.25rem .85rem}
+@container workbench (max-width: 35rem) {
+  .pi-head > small {order:0;flex:1;text-align:right;width:auto}
+  .pi-tools {gap:.2rem}
+  .pi-inbox .pi-tools :is(.wb-link,.wb-btn) {padding-inline:.45rem}
+  .wq-history li {flex-wrap:wrap}
+}
+
+.wq-chat {display:grid;grid-template-columns:16px minmax(0,1fr) auto 13px;align-items:center;gap:.8rem;text-align:left;padding:1rem .8rem;width:100%;border-top:1px solid var(--line);color:var(--ink);font:inherit}
+.wq-chat .wq-copy strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wq-chat > span {color:var(--ink-2);font-size:.8rem}
+.wq-chat:hover,.wq-chat:focus-visible {background:var(--hover)}
+.pi-inbox:has(.pi-work[open] .wb-primary) #work-new {background:var(--hover);color:var(--ink)}

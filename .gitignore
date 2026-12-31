@@ -1,0 +1,16 @@
+# Without a slash at the end: this also keeps out a link with that name, not only a folder.
+node_modules
+.DS_Store
+.impeccable/
+build/
+
+.desktop-data/
+.sandbox-home/
+.env*
+# Start settings of one Mac, kept beside the code (docs/config.md). Never part of the code.
+abracadabra.config.json
+crosstalk.config.json
+.mcp.json
+*.pem
+*.key
+*.log

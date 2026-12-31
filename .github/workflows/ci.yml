@@ -1,0 +1,37 @@
+# What this checks: the server checks, on a Mac runner, with free stand-in agents.
+# No "npm ci": the server and its checks import nothing from a package.
+#
+# What it does not check:
+# - no real agent, no real sign-in, no real service
+# - not the page (npm run test:page) and not the Mac window (npm run test:mac):
+#   both need a tool built with Apple's Swift compiler and a window, and are run by hand
+#
+# This file has not been run on a hosted runner yet. The first run will tell what a
+# hosted Mac is missing.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    name: server checks
+    # Not in a private copy: minutes on a hosted Mac cost money there.
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # One check builds two short clips with ffmpeg.
+      - name: ffmpeg
+        run: brew install ffmpeg
+      - name: server checks
+        run: node --test "server/tests/*.test.mjs"

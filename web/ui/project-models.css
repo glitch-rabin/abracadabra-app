@@ -1,0 +1,65 @@
+/* Match the native chat picker. Each project seat has its own anchor. */
+.wb-workers:has(.pm-trigger) {
+  gap: 6px;
+}
+.wb-workers .pm-trigger {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 9px;
+  gap: 8px;
+  text-align: left;
+  font: 500 var(--t-body)/1.3 var(--font);
+  border-radius: var(--r-m);
+  color: var(--ink);
+  background: var(--hover);
+}
+.pm-trigger:is(:hover,[aria-expanded="true"]) {background: var(--selected)}
+.wb-workers .pm-trigger .buddy {display: inline-flex;width: 24px;height: 24px}
+.pm-trigger > svg {color: var(--ink-3);flex: none}
+.pm-label {display: grid;gap: 1px;min-width: 0}
+.pm-name,.pm-summary {white-space: nowrap;text-overflow: ellipsis;overflow: hidden}
+.pm-name {font-size: var(--t-small);font-weight: 560}
+.pm-usage,.pm-summary {font: 440 var(--t-micro)/1.35 var(--font);color: var(--ink-2)}
+.pm-usage {margin-left: 7px;font-variant-numeric: tabular-nums}
+.pm-picker.crew-pop {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: 566px;
+  max-width: calc(100vw - 16px);
+  max-height: min(72vh,560px);
+  border: 0;
+  color: var(--ink);
+  overflow-wrap: normal;
+}
+.pm-picker .crew-cols {grid-template-columns: minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.85fr)}
+.pm-picker .pm-options {max-height: min(42vh,370px);overflow: auto;scrollbar-width: thin}
+.pm-picker .pm-options .buddy {display: inline-flex;width: 22px;height: 22px}
+.pm-picker .crew-find {position: sticky;top: 0;background: var(--pop)}
+.pm-picker .pm-agent:disabled {opacity: .65;cursor: default}
+.pm-picker .pm-configure {font-size: var(--t-small);color: var(--ink-2)}
+.pm-plan:not(:empty) {
+  display: grid;
+  margin: 9px 8px 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  gap: 5px;
+  font: 460 var(--t-small)/1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.pm-limit {display: grid;gap: 10px;grid-template-columns: minmax(62px,auto) minmax(25px,1fr) auto;align-items: center}
+.pm-reset {margin-left: 8px;color: var(--ink-3);font-size: var(--t-micro)}
+.pm-picker .crew-row:focus-visible {outline-offset: -2px}
+#crew-side .pm-reset {display:block;margin:0}
+#crew {max-height:min(70vh,560px,var(--picker-room,560px))}
+#crew .crew-cols .crew-col {overflow-y:auto;max-height:min(64vh,515px,calc(var(--picker-room,560px) - 24px));scrollbar-width:thin}
+#crew .crew-cols:has(+ .pm-plan) .crew-col {max-height:max(105px,min(47vh,398px,calc(var(--picker-room,560px) - 96px)))}
+#crew .crew-cols:has(+ .pm-plan) .crew-col .crew-head {position:sticky;top:0;background:var(--pop);z-index:1}
+@container box (max-width:35rem) {#crew-chip .pm-usage {display:none}}
+@media (max-width: 479px) {
+  .pm-picker .pm-options {max-height: 22vh}
+  .pm-reset {display: block;margin: 0}
+}

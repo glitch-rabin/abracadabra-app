@@ -1,0 +1,27 @@
+name: Idea
+description: Something abracadabra should do, or do differently.
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Start with the problem, not with the code. One idea per issue, please.
+        CONTRIBUTING.md says what will not be merged. A fork is the place for those, and a welcome one.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What were you trying to do, and what got in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today instead
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea (optional)
+      description: How you would like it to work, in plain words. A sketch helps.

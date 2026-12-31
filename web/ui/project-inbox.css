@@ -1,0 +1,104 @@
+/* Match the surrounding project room list. Details stay in the inbox until explicitly opened. */
+.pi-inbox { min-width: 0; }
+.pi-head, .pi-tools, .pi-actions, .pi-setup, .pi-controls, .pi-accepted {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+}
+.pi-head, .pi-actions, .pi-setup { flex-wrap: wrap; }
+.pi-head { margin-bottom: .625rem; column-gap: .875rem; }
+.pi-head small { font-variant-numeric: tabular-nums; }
+.pi-tools { margin-left: auto; }
+.pi-inbox :is(.wb-btn,.wb-link), .pi-dialog :is(.wb-btn,.wb-link) { min-height: 2rem; }
+.pi-inbox .wb-btn:disabled, .pi-dialog .wb-btn:disabled { opacity: .62; cursor: default; }
+.pi-inbox .pi-note { padding: .9rem .125rem; border-top: 1px solid var(--line); }
+.pi-status:empty { display: none; }
+.pi-status { padding-block: .375rem; font-size: .8rem; color: var(--ink-2); }
+.pi-inbox .pi-error, .pi-dialog .pi-error, .pi-status.is-error {
+  color: color-mix(in srgb,var(--live) 54%,var(--ink));
+  font-size: .8125rem;
+  padding-block: .375rem;
+}
+.pi-item { border-top: 1px solid var(--line); }
+.pi-item summary, .pi-forget summary { list-style: none; cursor: pointer; }
+.pi-item summary::-webkit-details-marker, .pi-forget summary::-webkit-details-marker { display: none; }
+.pi-item summary {
+  display: grid;
+  grid-template-columns: 1rem minmax(0,1fr) auto auto .85rem;
+  gap: .75rem;
+  align-items: center;
+  padding: .75rem .375rem;
+  color: var(--ink-2);
+}
+.pi-item summary:is(:hover,:focus-visible) { background: var(--hover); }
+.pi-item summary > .ic:last-child { grid-column: 5; opacity: .72; }
+.pi-item[open] summary > .ic:last-child { transform: rotate(90deg); }
+.pi-copy { display: grid; gap: .2rem; min-width: 0; }
+.pi-copy strong { color: var(--ink); font-weight: 570; }
+.pi-item:not([open]) .pi-copy > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pi-accepted { gap: .25rem; font-size: .75rem; }
+.pi-item time {
+  grid-column: 4;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.pi-body { margin: 0 1rem 1rem 2.125rem; }
+.pi-body .pi-excerpt {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  max-height: 16rem;
+  overflow: auto;
+  padding-right: .5rem;
+}
+.pi-body small + p { margin-top: .5rem; }
+.pi-actions { margin-top: .75rem; }
+.pi-actions .wb-link:last-child { margin-left: auto; }
+#inbox-dismissed { margin-top: .5rem; }
+#inbox-dismissed[aria-pressed="true"] { margin: 0 0 .625rem; }
+.wb-dialog.pi-dialog { width: min(30rem,calc(100vw - 1.75rem)); background: var(--pop); color: var(--ink); }
+.pi-settings, .pi-form, .pi-source, .pi-assignment, .pi-mailbox {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: .625rem;
+}
+.pi-form { gap: 1.125rem; }
+.pi-source { gap: .5rem; }
+.pi-source + .pi-source { border-top: 1px solid var(--line); padding-top: 1rem; }
+.pi-source .pi-note { font-size: .8125rem; }
+.pi-assignment { gap: .375rem; }
+.pi-assignment + .pi-assignment { border-top: 1px solid var(--line); padding-top: .75rem; margin-top: .25rem; }
+.pi-mailbox { gap: .125rem; }
+.pi-mailbox strong { font-weight: 560; }
+.pi-setup { justify-content: space-between; }
+.pi-controls :is(select,input) {
+  min-width: 0;
+  flex: 1;
+  height: 2.25rem;
+  background: var(--hover);
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid var(--line-strong);
+  border-radius: .5rem;
+  padding: 0 .625rem;
+  text-overflow: ellipsis;
+}
+.pi-controls .wb-btn { height: 2.25rem; }
+.pi-forget { margin-top: .625rem; color: var(--ink-2); font-size: .8rem; }
+.pi-forget[open] p { margin-block: .5rem; }
+.pi-forget .wb-btn { color: color-mix(in srgb,var(--live) 60%,var(--ink)); }
+:is(.pi-inbox,.pi-dialog) :is(summary,button,select,input):focus-visible { outline: 2px solid var(--caret); outline-offset: 2px; }
+@container workbench (max-width: 35rem) {
+  .pi-head { gap: .25rem; }
+  .pi-head > small { width: 100%; order: 1; }
+  .pi-head > small:empty { display: none; }
+  .pi-item summary { grid-template-columns: 1rem minmax(0,1fr) auto .85rem; gap: .1875rem .5rem; }
+  .pi-item summary > .ic:last-child { grid-area: 1/4; }
+  .pi-item time { grid-area: 2/2/3/4; }
+  .pi-body { margin-inline: 1.875rem 0; }
+}
+@media (max-width: 26rem) {
+  .pi-controls { flex-wrap: wrap; }
+  .pi-controls :is(select,input) { flex-basis: 100%; max-width: 100%; }
+}

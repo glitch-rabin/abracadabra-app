@@ -1,0 +1,85 @@
+:root {
+  --t-micro: 0.6875rem;
+  --t-small: 0.75rem;
+  --t-body: 0.8125rem;
+  --t-head: 0.875rem;
+  --t-read: 0.9375rem;
+  --t-input: 1rem;
+  --t-lede: 1.0625rem;
+  --t-page: 1.5rem;
+  --r-m: 12px;
+  --r-card: 14px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --track: rgb(0 0 0 / 0.2);
+  --you-lamp: #a06c00;
+  --hero-shade: 0 0 24px rgb(255 255 255 / 0.6);
+  --fill: color-mix(in srgb, var(--ink) 6%, transparent);
+  --pane-tint: rgb(252 252 251 / calc(80% - var(--thin) * 8%));
+  --slab-tint: rgb(251 250 249 / calc(70% - var(--thin) * 8%));
+  --float-tint: rgb(255 255 255 / 0.84);
+  --card-tint: rgb(255 255 255 / 0.8);
+  --raised-tint: rgb(252 252 251 / 0.74);
+  --said-photo: rgb(255 255 255 / 0.72);
+  --blur-pane: blur(calc(28px + var(--thin) * 8px)) saturate(105%);
+  --blur-slab: blur(calc(6px + var(--thin) * 3px)) saturate(105%);
+  --blur-float: blur(30px) saturate(108%);
+  --blur-card: blur(20px) saturate(105%);
+  --blur-pop: blur(40px) saturate(110%);
+  --stone: #8c8782;
+  --moss: #7f9a6b;
+  --plum: #95799e;
+  --rose: #bc7f8c;
+  --sand: #b89a78;
+  --clay: #b9826f;
+  /* No rings: edges come from fill, space, weight and soft shadow. */
+  --glass-shine: inset 0 14px 20px -16px rgb(255 255 255 / calc(var(--shine) + var(--thin) * 0.07));
+  --glass-drop: 0 12px 32px -14px rgb(0 0 0 / 0.22), 0 1px 3px rgb(0 0 0 / 0.06);
+  --shadow: 0 22px 60px -18px rgb(0 0 0 / 0.3), 0 2px 8px rgb(0 0 0 / 0.08);
+}
+
+/* Dark: the same two selectors as web/styles.css:84 and :118, so the same specificity, later in the cascade. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --track: rgb(255 255 255 / 0.22);
+    --you-lamp: #ffdc58;
+    --hero-shade: 0 1px 3px rgb(0 0 0 / 0.32), 0 2px 28px rgb(0 0 0 / 0.55);
+    --pane-tint: rgb(21 20 19 / calc(75% - var(--thin) * 7%));
+    --slab-tint: rgb(14 13 12 / calc(69% - var(--thin) * 7%));
+    --float-tint: rgb(24 23 22 / 0.76);
+    --card-tint: rgb(21 20 19 / 0.74);
+    --raised-tint: rgb(26 25 24 / 0.64);
+    --said-photo: rgb(255 255 255 / 0.1);
+    --glass-drop: 0 14px 36px -14px rgb(0 0 0 / 0.6), 0 1px 3px rgb(0 0 0 / 0.3);
+    --shadow: 0 24px 60px -16px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  --track: rgb(255 255 255 / 0.22);
+  --you-lamp: #ffdc58;
+  --hero-shade: 0 1px 3px rgb(0 0 0 / 0.32), 0 2px 28px rgb(0 0 0 / 0.55);
+  --pane-tint: rgb(21 20 19 / calc(75% - var(--thin) * 7%));
+  --slab-tint: rgb(14 13 12 / calc(69% - var(--thin) * 7%));
+  --float-tint: rgb(24 23 22 / 0.76);
+  --card-tint: rgb(21 20 19 / 0.74);
+  --raised-tint: rgb(26 25 24 / 0.64);
+  --said-photo: rgb(255 255 255 / 0.1);
+  --glass-drop: 0 14px 36px -14px rgb(0 0 0 / 0.6), 0 1px 3px rgb(0 0 0 / 0.3);
+  --shadow: 0 24px 60px -16px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root:root:root {
+    --pane-tint: var(--window);
+    --slab-tint: var(--window);
+    --float-tint: var(--tile);
+    --card-tint: var(--tile);
+    --raised-tint: var(--raise);
+    --said-photo: var(--raise);
+    --blur-pane: none;
+    --blur-slab: none;
+    --blur-float: none;
+    --blur-card: none;
+    --blur-pop: none;
+  }
+}

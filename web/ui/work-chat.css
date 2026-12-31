@@ -1,0 +1,54 @@
+#desk .work-chat {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+  padding-bottom: .375rem;
+  margin-top: -.1875rem;
+  border-bottom: 1px solid var(--line);
+  font: 500 .8125rem/1.4 var(--font);
+}
+
+.work-chat button {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  min-width: 0;
+  min-height: 1.875rem;
+  padding: .25rem .4375rem;
+  color: var(--ink-2);
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.work-chat-back {
+  margin-left: -.4375rem;
+}
+
+.work-chat-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+
+.work-chat svg,
+.work-chat-review {
+  flex: none;
+}
+
+.work-chat .work-chat-review {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--hover);
+}
+
+.work-chat button:is(:hover, :focus-visible) {
+  background: var(--line);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-chat button { transition: none; }
+}

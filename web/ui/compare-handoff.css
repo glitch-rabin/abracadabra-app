@@ -1,0 +1,74 @@
+/* Keep actions on the answers separate from controls for the layout. */
+.round-foot:has(.compare-handoff) {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.compare-handoff {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: auto;
+  gap: 0.125rem;
+}
+
+.compare-handoff .act:first-child {
+  color: var(--ink);
+}
+
+
+/* The choice belongs to its answer. Let the model and the copy anchor
+   each column, with a separate row for acting on it. */
+#stage .round.is-compare .take {
+  border-radius:var(--r-m);
+  padding:.75rem .875rem .625rem;
+  background:color-mix(in srgb, var(--tile) 95%, transparent);
+  box-shadow:inset 0 0 0 1px var(--line);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.round.is-compare .strip {gap:.5rem;margin-bottom:.25rem}
+.round.is-compare .strip-name {flex-shrink:0;max-width:min(34%,8rem);overflow:hidden;text-overflow:ellipsis}
+.round.is-compare .strip-meta {color:var(--ink-2);gap:.375rem}
+.round.is-compare .strip-meta.is-done {gap:0}
+.take-status {color:var(--ink);font-weight:600}
+.round.is-compare .take > .acts {
+  flex-wrap:wrap;
+  margin:.625rem 0 0;
+  padding:.5rem 0 0;
+  border-top:1px solid var(--line);
+}
+/* Centre the 13px copy glyph in its 1.75rem button on the text edge. */
+.round .take .acts:not(:has(> .keep)) {margin-left:calc(6.5px - .875rem)}
+.round .take .acts:has(> .keep) {
+  margin-left:0;
+  flex-wrap:wrap;
+}
+.round .take .acts:has(> .keep) .act {
+  border-radius:.4375rem;
+  flex-shrink:0;
+}
+.round .take .acts .keep {
+  margin-right:auto;
+  font-weight:550;
+}
+.round .take .acts .keep:not([aria-pressed=true]) {
+  background:var(--selected);
+  color:var(--ink);
+}
+.round .take .acts .keep:not([aria-pressed=true]):is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--ink) 15%,transparent);
+}
+.round .take .acts .act:focus-visible {
+  outline:2px solid var(--caret);
+  outline-offset:-1px;
+}
+@container take (max-width:19rem) {
+  /* Keep short names, model, elapsed time and the full Stop button together. */
+  .round.is-compare .take .strip {gap:.375rem}
+  .round.is-compare .take .strip-meta:not(.is-done) {gap:.25rem}
+  .round.is-compare .take .strip .act-stop {padding-inline:.375rem;margin-inline-end:-.25rem}
+  .round.is-compare .take .strip-meta time {display:none}
+  .round .take .acts:has(> .keep) {gap:.0625rem}
+  .round .take .acts:has(> .keep) .act:not(.keep) {width:1.5625rem}
+  .round .take .acts .keep {padding-inline:.4375rem}
+}

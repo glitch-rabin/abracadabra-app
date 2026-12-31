@@ -1,0 +1,21 @@
+/* The deck keeps baseline's look: the tokens this phase changes are put back on it. */
+#socials,
+#menu[data-from="socials"] {
+  --glass-shine: inset 0 1px 0 rgb(255 255 255 / calc(var(--shine) + var(--thin) * 0.07)), inset 0 0 0 0.5px rgb(255 255 255 / calc(var(--shine-ring) + var(--thin) * 0.04));
+  --glass-drop: 0 12px 32px -14px rgb(0 0 0 / 0.22), 0 0 0 0.5px rgb(0 0 0 / 0.08);
+  --shadow: 0 22px 60px -18px rgb(0 0 0 / 0.3), 0 0 0 0.5px rgb(0 0 0 / 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #socials,
+  :root:not([data-theme="light"]) #menu[data-from="socials"] {
+    --glass-drop: 0 14px 36px -14px rgb(0 0 0 / 0.6), 0 0 0 0.5px rgb(0 0 0 / 0.45);
+    --shadow: 0 24px 60px -16px rgb(0 0 0 / 0.7), 0 0 0 0.5px rgb(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme="dark"] #socials,
+:root[data-theme="dark"] #menu[data-from="socials"] {
+  --glass-drop: 0 14px 36px -14px rgb(0 0 0 / 0.6), 0 0 0 0.5px rgb(0 0 0 / 0.45);
+  --shadow: 0 24px 60px -16px rgb(0 0 0 / 0.7), 0 0 0 0.5px rgb(0 0 0 / 0.6);
+}

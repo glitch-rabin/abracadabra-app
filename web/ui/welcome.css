@@ -1,0 +1,399 @@
+/* The welcome of a new machine (web/ui/welcome.js) and the list of parts (web/ui/parts.js). One card, one job
+   per step. It uses the app's own colours and type, so it follows light, dark and the text size. */
+
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  padding: 3.5rem 1.25rem 2rem;
+  overflow-y: auto;
+  background: var(--window);
+  color: var(--ink);
+  font: 400 var(--t-body) / 1.45 var(--font);
+  -webkit-app-region: no-drag;
+}
+
+/* In the Mac app the page has no backing of its own: the welcome wears the window's own paint, so the desktop
+   shows through it as much as through the rest of the window (the glass switch decides how much). */
+:root[data-shell="mac"] .welcome {
+  background: var(--window-paint);
+}
+
+/* With a picture behind the glass the welcome has no backing at all, and its card is glass too. */
+:root[data-wallpaper]:not([data-wallpaper="none"]) .welcome {
+  background: none;
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) .welcome-card {
+  background: var(--pop);
+  -webkit-backdrop-filter: var(--blur-pop);
+  backdrop-filter: var(--blur-pop);
+  box-shadow: var(--glass-shine), var(--shadow);
+}
+
+/* The workspace waits behind the welcome, and is not drawn until the welcome is over. */
+body.is-welcoming #app {
+  visibility: hidden;
+}
+
+/* The top strip: empty, so the Mac window's three buttons have their place and a press there moves the window. */
+.welcome-drag {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3.25rem;
+}
+
+.welcome-card {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 35rem);
+  padding: 1.5rem 1.625rem 1.375rem;
+  border-radius: 1.375rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.welcome-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-3);
+  font: 500 var(--t-small) / 1 var(--font);
+}
+
+.welcome-brand strong {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* The two strokes of the app's own mark: yours in yellow, the agents' in ink. */
+.welcome-mark {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1.5px), var(--you) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 1.5px), var(--ink) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
+
+.welcome-steps {
+  display: flex;
+  gap: 0.875rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+  font: 500 var(--t-micro) / 1 var(--font);
+}
+
+.welcome-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem;
+  color: var(--ink-3);
+}
+
+.welcome-steps i {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.welcome-steps .is-now {
+  color: var(--ink);
+}
+
+.welcome-steps .is-now i,
+.welcome-steps .is-done i {
+  background: var(--you-lamp, var(--you));
+}
+
+.welcome h1 {
+  margin: 0.375rem 0 0;
+  font: 650 var(--t-page) / 1.15 var(--font);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.welcome-lede {
+  margin: -0.5rem 0 0;
+  max-width: 30rem;
+  color: var(--ink-2);
+  font-size: var(--t-read);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.welcome-list,
+.welcome-parts {
+  display: grid;
+  border-radius: var(--r-card);
+  background: var(--fill);
+}
+
+.welcome-agent,
+.welcome-part {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.625rem 0.875rem;
+}
+
+.welcome-agent + .welcome-agent,
+.welcome-part + .welcome-part {
+  border-top: 0.5px solid var(--line);
+}
+
+.welcome-agent-text,
+.welcome-part-text {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.welcome-agent-text b,
+.welcome-part-text b {
+  font: 550 var(--t-body) / 1.3 var(--font);
+}
+
+.welcome-agent-text span,
+.welcome-part-text span {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.welcome-part-text small {
+  color: var(--ink-3);
+  font-size: var(--t-micro);
+  line-height: 1.4;
+}
+
+/* An agent that is not ready steps back, so the eye lands on the ones that are. */
+.welcome-agent:not([data-state="ready"]) .welcome-agent-text b {
+  color: var(--ink-2);
+}
+
+.welcome-agent .btn,
+.welcome-agent .welcome-ok,
+.welcome-agent .welcome-state,
+.welcome-part .switch {
+  flex: none;
+}
+
+.welcome-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--moss);
+  font: 550 var(--t-small) / 1 var(--font);
+}
+
+.welcome-state {
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  white-space: nowrap;
+}
+
+/* The welcome's own list of parts: eight small tiles, two by two, so the whole choice is on one screen. */
+.welcome[data-step="parts"] .welcome-card,
+.welcome[data-step="look"] .welcome-card {
+  width: min(100%, 44rem);
+}
+
+.welcome .welcome-parts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  background: none;
+}
+
+.welcome .welcome-part {
+  align-items: flex-start;
+  border-radius: var(--r-card);
+  background: var(--fill);
+}
+
+.welcome .welcome-part + .welcome-part {
+  border-top: 0;
+}
+
+.welcome .welcome-part .switch {
+  margin-top: 0.125rem;
+}
+
+/* The look: small tiles, so the window behind them is what you look at. */
+.welcome .wp-grid {
+  grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
+}
+
+.welcome-look {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.welcome-choices {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.welcome-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border-radius: var(--r-card);
+  background: var(--fill);
+  color: var(--ink);
+  text-align: left;
+  transition: background-color 0.15s;
+}
+
+.welcome-choice svg {
+  flex: none;
+  margin-top: 0.0625rem;
+  color: var(--ink-3);
+}
+
+.welcome-choice span {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.welcome-choice b {
+  font: 550 var(--t-body) / 1.3 var(--font);
+}
+
+.welcome-choice small {
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+
+.welcome-choice[aria-checked="true"] {
+  background: var(--you-soft);
+  box-shadow: inset 0 0 0 1.5px var(--you-edge);
+}
+
+.welcome-choice[aria-checked="true"] svg {
+  color: var(--ink);
+}
+
+.welcome-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.welcome-go {
+  height: 2.25rem;
+  padding: 0 1.125rem;
+  font-size: var(--t-head);
+}
+
+.welcome-go:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.welcome-skip {
+  padding: 0.375rem 0.125rem;
+  color: var(--ink-3);
+  font: 500 var(--t-small) / 1 var(--font);
+}
+
+.welcome-skip:hover {
+  color: var(--ink);
+}
+
+/* Nobody ready: look again, or go on without. Both ways stand side by side. */
+.welcome-ways {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+/* What was chosen could not be read: said over the list, across both of its columns. */
+.parts-lost {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  color: var(--ink);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+
+.welcome :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The list of parts in Settings is the same list, on the window's own ground. */
+.panel-body > .welcome-parts {
+  margin-top: 0.25rem;
+}
+
+.parts-note {
+  margin: 0 0 0.75rem;
+  color: var(--ink-2);
+  font-size: var(--t-body);
+  line-height: 1.45;
+  max-width: 34rem;
+}
+
+@media (max-width: 34rem) {
+  .welcome {
+    padding: 2.75rem 0.75rem 1rem;
+    place-items: start center;
+  }
+
+  .welcome-card {
+    padding: 1.125rem 1rem 1rem;
+    border-radius: 1.125rem;
+  }
+
+  .welcome .welcome-parts {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-steps li:not(.is-now) {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .welcome-agent,
+  .welcome-part {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-choice {
+    transition: none;
+  }
+}
+
+/* A part that is on looks like every switch in the app: no rule of its own here. The app keeps its one accent
+   off switches (tests/page/calm-colour.test.mjs holds it to that). */
+
+/* "Find my projects" is the panel a new machine opens beside its first chat. Over a picture its last row has no
+   backing of its own: a flat box would lie on the glass. The button keeps the list readable that scrolls under it. */
+:root[data-wallpaper]:not([data-wallpaper="none"]) .find-foot {
+  background: none;
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) .find-add:disabled {
+  background: var(--raised-tint);
+  -webkit-backdrop-filter: var(--blur-pop);
+  backdrop-filter: var(--blur-pop);
+}

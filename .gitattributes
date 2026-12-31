@@ -1,0 +1,5 @@
+# Only for how GitHub shows the code: what is written by a tool, and what is made by others.
+package-lock.json linguist-generated
+server/kie-models.json linguist-generated
+web/icons/** linguist-vendored
+web/fonts/** linguist-vendored

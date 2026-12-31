@@ -1,0 +1,1060 @@
+#desk .radiance::after {
+  display: none;
+}
+
+#desk .radiance::before {
+  inset: -8px;
+  filter: blur(26px);
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+  background: conic-gradient(from var(--ring-angle), #ffb48c 0%, #ffb5cc 16%, #ff6a4d 30%, #d0479a 46%, #ff8a6b 60%, #ffd2c2 68%, #ffb5cc 80%, #ffb48c 100%);
+}
+
+#desk .radiance:focus-within::before,
+#desk .radiance.is-focused::before {
+  opacity: 0.26;
+}
+
+#desk .radiance.is-live::before {
+  opacity: 0.55;
+  animation: ring-turn 4.8s linear infinite;
+}
+
+#desk .surface {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 12px 10px 16px;
+  border-radius: var(--r-l);
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) #desk .surface {
+  background: var(--float-tint);
+  -webkit-backdrop-filter: var(--blur-float);
+  backdrop-filter: var(--blur-float);
+}
+
+#desk #input,
+#stage.is-empty #desk #input {
+  min-height: 28px;
+  max-height: calc(1.5em * 8 + 4px);
+  padding: 2px 0;
+  font: 400 var(--t-input) / 1.5 var(--font);
+}
+
+#desk .box-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  min-width: 0;
+}
+
+#desk .box-grow {
+  flex: 1;
+  min-width: 4px;
+}
+
+#desk .box-plus,
+:is(#desk,#make) .box-mic {
+  width: 32px;
+  height: 32px;
+}
+
+:is(#desk,#make) .box-mic.is-on {
+  background: color-mix(in srgb, var(--live) 18%, transparent);
+  color: var(--live);
+}
+
+#desk .send {
+  height: 36px;
+  padding: 0 14px 0 16px;
+  gap: 7px;
+  background: var(--hover);
+  color: var(--ink-3);
+  font: 600 var(--t-head) / 1 var(--font);
+  box-shadow: none;
+}
+
+#desk .send.is-lit {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--you) 82%, #fff), var(--you));
+  color: var(--you-ink);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--you) 70%, transparent);
+}
+
+#desk .send.is-lit:hover {
+  filter: brightness(0.96);
+}
+
+#desk .send.is-ink {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+#desk .chip-file,
+#desk .chip-pic,
+#desk .chip-pic .chip-x {
+  border: 0;
+}
+
+#desk .chip-file,
+#desk .chip-pic {
+  background: var(--fill);
+}
+
+#desk .desk-in {
+  position: relative;
+}
+
+#desk .hero {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 20px);
+}
+
+#desk .hero h2 {
+  width: fit-content;
+  margin: 0 auto;
+  color: var(--ink);
+  font: 700 var(--t-page) / 1.2 var(--font);
+  letter-spacing: -0.015em;
+  text-align: center;
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) #desk .hero h2 {
+  text-shadow: var(--hero-shade);
+}
+
+#stage.is-empty {
+  position: relative;
+}
+
+#stage.is-empty::after {
+  content: none;
+}
+
+#stage.is-empty .thread {
+  display: none;
+}
+
+#stage.is-empty #desk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* A [popover] brings the browser's own frame (border: solid, inset: 0, margin: auto, Canvas colours): live resets it
+   only on .menu, a class the deck borrows. The box's own popovers reset it here. */
+#plus-menu,
+#crew,
+#crew-side {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  color: var(--ink);
+  overflow: hidden auto;
+}
+
+#plus-menu {
+  width: 288px;
+  padding: 6px;
+  border-radius: var(--panel-r);
+}
+
+#plus-menu .plus-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: var(--r-s);
+  font: 400 var(--t-body) / 1.2 var(--font);
+  text-align: left;
+}
+
+#plus-menu .plus-item:hover,
+#plus-menu .plus-item:focus-visible {
+  background: var(--selected);
+  outline: none;
+}
+
+#plus-menu .plus-item .ic {
+  color: var(--ink-2);
+}
+
+/* Over a photo, small print takes the second ink (prototype 02-style.css:189-190), here only: the deck does not move. */
+:root[data-wallpaper]:not([data-wallpaper="none"]) :is(#desk, #crew, #crew-side, #plus-menu) {
+  --ink-3: var(--ink-2);
+}
+
+/* The prototype's neutral tones (live's are a touch blue). --prompt is set again so it reads the new tone. */
+:is(#desk, #crew, #crew-side, #plus-menu) {
+  --pop: rgb(250 250 250 / 0.96);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(#desk, #crew, #crew-side, #plus-menu) {
+    --pop: rgb(46 46 46 / 0.96);
+    --prompt-tone: #28282a;
+  }
+}
+
+:root[data-theme="dark"] :is(#desk, #crew, #crew-side, #plus-menu) {
+  --pop: rgb(46 46 46 / 0.96);
+  --prompt-tone: #28282a;
+}
+
+#desk {
+  --prompt: color-mix(in srgb, var(--prompt-tone) calc(88% - var(--thin) * 14%), transparent);
+}
+
+.voice-note:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  padding: 5px 10px 8px;
+  color: var(--ink-2);
+  font: 500 var(--t-small) / 1.4 var(--font);
+}
+.voice-note.is-error { color: var(--ink); }
+.voice-note button { white-space: nowrap; font: inherit; }
+.voice-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+}
+
+.voice-bars i {
+  width: 2px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--live);
+  animation: voice-bar 0.9s ease-in-out infinite;
+}
+
+.voice-bars i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.voice-bars i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.voice-bars i:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-bars i { animation: none; }
+  .voice-bars i:nth-child(2), .voice-bars i:nth-child(3) { height: 13px; }
+}
+
+@keyframes voice-bar {
+  50% {
+    height: 14px;
+  }
+}
+
+#desk {
+  padding: 0 32px 8px;
+}
+
+#desk .desk-in {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+#desk .radiance {
+  container: box / inline-size;
+}
+
+#desk .box-row {
+  flex-wrap: nowrap;
+}
+
+.crew-modes {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 2px;
+  flex: none;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--hover);
+}
+
+.crew-mode {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font: 500 var(--t-body) / 1 var(--font);
+  white-space: nowrap;
+}
+
+.crew-mode:hover {
+  color: var(--ink);
+}
+
+.crew-mode[aria-checked="true"] {
+  background: var(--glass-2);
+  color: var(--ink);
+  box-shadow: var(--glass-shine), 0 1px 2.5px rgb(0 0 0 / 0.16);
+}
+
+.crew-mode:disabled {
+  color: var(--ink-3);
+  opacity: 0.55;
+}
+
+.crew-chip,
+.crew-fold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px 0 5px;
+  border-radius: 999px;
+  background: var(--hover);
+  color: var(--ink);
+  font: 500 var(--t-body) / 1 var(--font);
+}
+
+.crew-fold {
+  display: none;
+  padding: 0 10px 0 12px;
+  flex: none;
+}
+
+.crew-chip:hover,
+.crew-chip[aria-expanded="true"] {
+  background: var(--selected);
+}
+
+.crew-chip.is-off {
+  color: var(--ink-2);
+}
+
+.crew-chip .crew-txt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crew-chip .crew-txt b {
+  font-weight: 600;
+}
+
+.crew-chip .crew-soft {
+  color: var(--ink-2);
+}
+
+.crew-chip > .ic {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.crew-chip .buddy,
+.crew-pop .buddy {
+  width: 22px;
+  height: 22px;
+}
+
+/* Faces: the prototype's soft shadow, no ring (live's .buddy and .buddy-icon carry a 0.5 px ring), here only. */
+:is(#desk, #crew, #crew-side) .buddy {
+  box-shadow: none;
+}
+
+:is(#desk, #crew, #crew-side) .buddy-icon {
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.22), 0 0 6px rgb(0 0 0 / 0.06);
+}
+
+.crew-faces {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.crew-faces .buddy {
+  width: 18px;
+  height: 18px;
+}
+
+.crew-faces .buddy + .buddy {
+  margin-left: -5px;
+  filter: drop-shadow(-1.5px 0 1.5px rgb(0 0 0 / 0.55));
+}
+
+.crew-faces .crew-more {
+  margin-left: 4px;
+  font: 500 var(--t-micro) / 1 var(--font);
+  color: var(--ink-2);
+}
+
+@container box (max-width: 639px) {
+  #desk .crew-modes {
+    display: none;
+  }
+
+  #desk .crew-fold {
+    display: inline-flex;
+  }
+}
+
+/* Below a 400 px box (a 420 px window) Row 2 still fits: the chip keeps its first face only, Send its words only. */
+@container box (max-width: 399px) {
+  #desk .crew-chip .crew-txt,
+  #desk .crew-chip .crew-faces > :not(:first-child),
+  #desk .crew-chip > .ic,
+  #desk .send > .ic {
+    display: none;
+  }
+}
+
+#menu .box-key {
+  margin-left: auto;
+  color: var(--ink-3);
+  font: 500 var(--t-micro) / 1 var(--font);
+}
+
+/* The crew picker: the only place that picks agents, models and effort. */
+.crew-pop {
+  width: 512px;
+  max-width: calc(100vw - 16px);
+  max-height: min(70vh, 560px);
+  padding: 10px;
+  border-radius: var(--panel-r);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.crew-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.crew-cols.is-one {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.crew-cols.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.crew-cols.is-solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.crew-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+  padding: 2px 8px 4px;
+  color: var(--ink-3);
+  font: 600 var(--t-micro) / 1.3 var(--font);
+}
+
+.crew-head .crew-head-r {
+  display: flex;
+  gap: 16px;
+  font-weight: 500;
+}
+
+.crew-head .crew-head-how {
+  width: 84px;
+  text-align: left;
+}
+
+.crew-head .crew-head-me {
+  width: 112px;
+  text-align: right;
+}
+
+.crew-sec + .crew-sec {
+  margin-top: 12px;
+}
+
+.crew-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: var(--r-s);
+  color: var(--ink);
+  font: 400 var(--t-body) / 1.2 var(--font);
+  text-align: left;
+}
+
+.crew-row:hover {
+  background: var(--hover);
+}
+
+.crew-row[aria-checked="true"],
+.crew-row.is-sel {
+  background: var(--selected);
+}
+
+.crew-row[role="checkbox"][aria-checked="true"] {
+  background: none;
+}
+
+.crew-row[role="checkbox"][aria-checked="true"]:hover {
+  background: var(--hover);
+}
+
+.crew-row .crew-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crew-row .crew-check {
+  flex: none;
+  width: 14px;
+  color: var(--ink);
+}
+
+.crew-row.crew-agent {
+  min-height: 42px;
+}
+
+.crew-row .crew-who {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.crew-row .crew-who .crew-name {
+  flex: initial;
+  font-weight: 500;
+}
+
+.crew-row .crew-who small {
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: var(--t-micro);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crew-row.is-off {
+  color: var(--ink-3);
+}
+
+.crew-row.is-off .crew-who .crew-name {
+  color: var(--ink-3);
+}
+
+.crew-tick {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--track);
+  color: var(--surface);
+}
+
+.crew-tick .ic {
+  opacity: 0;
+}
+
+.crew-tick.is-on {
+  background: var(--ink);
+}
+
+.crew-tick.is-on .ic {
+  opacity: 1;
+}
+
+.crew-me {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  max-width: 13rem;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font: 500 var(--t-small) / 1 var(--font);
+}
+
+.crew-me span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crew-me:hover,
+.crew-me[aria-expanded="true"] {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.crew-me .ic {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.crew-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--hover);
+  color: var(--ink);
+  font: 500 var(--t-small) / 1 var(--font);
+  white-space: nowrap;
+}
+
+.crew-btn:hover {
+  background: var(--selected);
+}
+
+.crew-row .crew-fix,
+.crew-wrow .crew-ovr .crew-fix {
+  height: 22px;
+  padding: 0 8px;
+  font-size: var(--t-micro);
+  flex: none;
+}
+
+.crew-foot {
+  display: flex;
+  justify-content: flex-start;
+  padding: 8px 4px 2px;
+}
+
+.crew-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px 0 4px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font: 500 var(--t-small) / 1 var(--font);
+}
+
+.crew-back:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.crew-title {
+  padding: 6px 8px 8px;
+  font: 600 var(--t-body) / 1.2 var(--font);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.crew-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  margin-top: 6px;
+  padding: 0 8px;
+  font-size: var(--t-body);
+}
+
+.crew-find {
+  display: block;
+  width: calc(100% - 8px);
+  min-height: 32px;
+  margin: 0 4px 6px;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--hover);
+  color: var(--ink);
+  font: 400 var(--t-body) / 1.45 var(--font);
+  caret-color: var(--caret);
+  outline: none;
+}
+
+.crew-find::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.crew-find:focus {
+  background: var(--selected);
+}
+
+.crew-quiet {
+  margin: 0;
+  padding: 4px 8px;
+  color: var(--ink-3);
+  font: 400 var(--t-body) / 1.3 var(--font);
+}
+
+/* Under a program's own switch: the agent's own value, which every chat that never flipped the switch follows. */
+.crew-default {
+  display: block;
+  margin: 0;
+  padding: 2px 8px 6px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: 400 var(--t-small) / 1.3 var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+
+.crew-default:hover {
+  color: var(--ink);
+}
+
+.crew-combos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.crew-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--hover);
+  color: var(--ink);
+  font: 500 var(--t-body) / 1 var(--font);
+}
+
+.crew-combo:hover,
+.crew-combo[aria-pressed="true"] {
+  background: var(--selected);
+}
+
+.crew-combo .ic {
+  color: var(--ink);
+}
+
+.crew-combo-wrap {
+  padding: 8px 4px 0;
+}
+
+.crew-combo-name {
+  display: block;
+  width: 12rem;
+  min-height: 32px;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--hover);
+  color: var(--ink);
+  font: 400 var(--t-body) / 1.45 var(--font);
+  caret-color: var(--caret);
+  outline: none;
+}
+
+.crew-combo-name::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.crew-combo-name:focus {
+  background: var(--selected);
+}
+
+#crew-side {
+  width: 320px;
+}
+
+.crew-lead-pick {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* A seat is named by its model, then by the app it runs in: the app's name stands back. */
+.crew-wrow .crew-nm .crew-soft,
+.crew-lead-pick .crew-soft {
+  color: var(--ink-2);
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* The chooser: every model, under the app it runs in. */
+.crew-from {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin-top: 4px;
+  padding: 0 8px;
+  color: var(--ink-2);
+  font: 600 var(--t-small) / 1.2 var(--font);
+}
+
+.crew-from .crew-from-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crew-from.is-off {
+  color: var(--ink-3);
+}
+
+.crew-from .crew-why {
+  flex: none;
+  font-weight: 400;
+}
+
+.crew-from .crew-fix {
+  flex: none;
+  height: 22px;
+  padding: 0 8px;
+  font-size: var(--t-micro);
+}
+
+.crew-row.crew-pick {
+  padding-left: 36px;
+}
+
+/* What a seat is for: one of a few roles, or any work. */
+.crew-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 4px 10px;
+}
+
+.crew-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--hover);
+  color: var(--ink);
+  font: 500 var(--t-small) / 1 var(--font);
+}
+
+.crew-role:hover,
+.crew-role[aria-checked="true"] {
+  background: var(--selected);
+}
+
+/* One more model at work, under the last seat. */
+.crew-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin: 4px 0 0 2px;
+  padding: 0 10px 0 8px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font: 500 var(--t-small) / 1 var(--font);
+}
+
+.crew-add:hover,
+.crew-add[aria-expanded="true"] {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.crew-add .ic {
+  color: var(--ink-3);
+}
+
+.crew-wrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 4px 0 8px;
+  border-radius: var(--r-s);
+}
+
+.crew-wrow:hover {
+  background: var(--hover);
+}
+
+.crew-wrow .crew-nm {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font: 500 var(--t-body) / 1.2 var(--font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crew-wrow .crew-cnt {
+  width: 22px;
+  flex: none;
+  color: var(--ink-2);
+  font: 500 var(--t-small) / 1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.crew-wrow .crew-ovr {
+  width: 112px;
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.crew-wrow.is-off .crew-nm,
+.crew-wrow.is-off .crew-why {
+  color: var(--ink-3);
+}
+
+.crew-wrow .crew-why {
+  flex: none;
+  font-size: var(--t-small);
+}
+
+.crew-lead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 4px 0 8px;
+}
+
+.crew-lead .crew-grow {
+  flex: 1;
+}
+
+/* Show the concurrency limit directly, including which segment is selected. */
+.crew-dots {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--hover);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.crew-dots .crew-dot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  border-radius: 6px;
+}
+.crew-dot::before { content: attr(data-k); }
+.crew-dot:hover { background: var(--hover); }
+.crew-dot.is-on:not(:has(+ .is-on)) {
+  color: var(--ink);
+  background: var(--raise);
+  font-weight: 650;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.crew-dots.is-off {
+  cursor: default;
+  opacity: 0.45;
+}
+
+@media (max-width: 479px) {
+  .crew-pop .crew-cols.crew-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Saved crews use the same lead marks, type scale and surfaces as the picker. */
+#crew, #crew-side { background-color: var(--pop); }
+.crew-list, .crew-workers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--line);
+  background: var(--hover);
+  border-radius: 14px;
+  margin: 14px 0;
+  overflow: clip;
+}
+.crew-item, .crew-worker {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  font-size: var(--t-body);
+}
+.crew-item + .crew-item, .crew-worker + .crew-worker { border-top: 1px solid var(--line); }
+.crew-item:hover, .crew-item:focus-visible { background: var(--hover); }
+.crew-item:focus-visible { outline-offset: -3px; }
+.crew-item > svg:last-child { color: var(--ink-3); grid-column: 4; }
+.crew-item-text, .crew-worker-name { display: grid; gap: 3px; overflow-wrap: anywhere; }
+.crew-item small, .crew-worker small, .crew-badge {
+  font-size: var(--t-small);
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+.crew-worker { grid-template-columns: 28px minmax(0, 1fr) auto; }
+.crew-worker.is-off { color: var(--ink-3); }
+.crew-worker-set {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  grid-column: 2 / -1;
+}
+.crew-worker-set .swarm-select { flex: 1 1 90px; min-width: 0; max-width: 100%; }
+.crew-worker-set .swarm-select:nth-child(2) { flex-grow: 2; }
+.crew-stepper {
+  display: flex;
+  align-items: center;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--hover);
+}
+.crew-count { min-width: 32px; text-align: center; font-variant-numeric: tabular-nums; font-size: var(--t-small); }
+.crew-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.crew-name-input { min-width: 0; max-width: 54%; }
+.draft-marker, .runs-meta.has-issues { color: color-mix(in srgb, var(--caret) 64%, var(--ink)); }
+@media (max-width: 520px) {
+  .crew-item, .crew-worker { padding: 10px; gap: 8px; }
+  .crew-worker-set { grid-column: 1 / -1; }
+  .crew-badge { display: none; }
+  .crew-dots .crew-dot { width: 19px; }
+}
+
+.palette-search { display:flex; align-items:center; gap:8px; padding-right:12px; border-bottom:1px solid var(--line); }
+.palette .palette-search input { min-width:0; border:0; }
+.palette-scope { max-width:42%; flex:none; color:var(--ink-2); font:500 var(--t-small)/1.3 var(--font); border:1px solid var(--line); border-radius:8px; background:var(--hover); padding:5px 7px; text-overflow:ellipsis; }
+
+:root #settings-sheet.settings-sheet, :root #crew, :root #crew-side {
+  background:color-mix(in srgb,var(--pop) 58%,var(--surface));
+}

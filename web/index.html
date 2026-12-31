@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>abracadabra</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/app.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/hive.css" />
+    <link rel="stylesheet" href="/ui/tokens.css" />
+    <link rel="stylesheet" href="/ui/glass.css" />
+    <link rel="stylesheet" href="/ui/box.css" />
+    <link rel="stylesheet" href="/ui/deck-pin.css" />
+    <link rel="stylesheet" href="/ui/connected-tools.css" />
+    <link rel="stylesheet" href="/ui/app-control.css" />
+    <link rel="stylesheet" href="/ui/socials-board.css" />
+    <link rel="stylesheet" href="/ui/studio-workspace.css" />
+    <link rel="stylesheet" href="/ui/studio-selection.css" />
+    <link rel="stylesheet" href="/ui/compare-handoff.css" />
+    <link rel="stylesheet" href="/ui/project-inbox.css" />
+    <link rel="stylesheet" href="/ui/work-chat.css" />
+    <link rel="stylesheet" href="/ui/work-queue.css" />
+    <link rel="stylesheet" href="/ui/project-models.css" />
+    <link rel="stylesheet" href="/ui/welcome.css" />
+    <link rel="stylesheet" href="/ui/confirm.css" />
+    <template data-workbench>
+      <link rel="stylesheet" href="/ui/workbench.css" />
+      <link rel="stylesheet" href="/ui/campaign-live.css" />
+      <link rel="stylesheet" href="/ui/growth.css" />
+      <link rel="stylesheet" href="/ui/growth-stream.css" />
+      <link rel="stylesheet" href="/ui/growth-share.css" />
+      <link rel="stylesheet" href="/ui/report-builder.css" />
+      <link rel="stylesheet" href="/ui/report-table.css" />
+      <link rel="stylesheet" href="/ui/studio-board.css" />
+    </template>
+    <link rel="stylesheet" href="/ui/part-guides.css" />
+    <link rel="stylesheet" href="/ui/brand.css" />
+    <script>
+      // Apply the saved theme, text size, glass and wallpaper before the first paint.
+      try {
+        // ("crosstalk.prefs": what a window saved before the rename; read while the new place holds nothing.)
+        const saved = JSON.parse(localStorage.getItem("abracadabra.prefs") || localStorage.getItem("crosstalk.prefs") || "{}");
+        if (saved.theme === "light" || saved.theme === "dark") document.documentElement.dataset.theme = saved.theme;
+        const sizes = { S: "93.75%", M: "100%", L: "109.375%", XL: "118.75%" };
+        if (sizes[saved.size]) document.documentElement.style.fontSize = sizes[saved.size];
+        document.documentElement.dataset.glass = ["less", "more"].includes(saved.glass) ? saved.glass : "regular";
+        if (saved.wallpaper && saved.wallpaper !== "none") {
+          document.documentElement.dataset.wallpaper = saved.wallpaper;
+          if (saved.wallpaper === "sky") {
+            const SKY = ["night","night","night","night","night","dawn","dawn","dawn","dawn","day","day","day","day","day","day","day","day","dawn","dawn","dawn","dawn","night","night","night"];
+            document.documentElement.dataset.skyPhase = SKY[new Date().getHours()];
+          }
+          if (saved.wpBlur !== undefined) document.documentElement.style.setProperty("--wp-blur", `${Number(saved.wpBlur) || 0}px`);
+          if (saved.wpDim !== undefined) document.documentElement.style.setProperty("--wp-dim", ((Number(saved.wpDim) || 0) / 100).toFixed(2));
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="launch" hidden>
+      <div class="launch-lockup">
+        <strong class="wordmark">abracadabra</strong>
+        <span role="status" aria-live="polite">Opening workspace…</span>
+        <button class="btn" type="button" hidden>Try again</button>
+      </div>
+    </div>
+    <div class="app" id="app">
+      <script>
+        // Keep startup recovery independent of module downloads. Warm launches
+        // go straight to the workspace without waiting for a logo cycle.
+        (() => {
+          const cover = document.getElementById("launch");
+          if (!["127.0.0.1","localhost"].includes(location.hostname) || document.querySelector('meta[name="abracadabra-simulated"]')) {
+            cover.remove();
+            return;
+          }
+          const app = document.getElementById("app");
+          const status = cover.querySelector("[role=status]");
+          const retry = cover.querySelector("button");
+          app.inert = true;
+          cover.hidden = false;
+          const fail = () => {
+            status.textContent = "Couldn’t open the workspace on this Mac.";
+            cover.dataset.stopped = "";
+            retry.hidden = false;
+          };
+          const slow = setTimeout(() => {
+            status.textContent = "Still opening the workspace…";
+            retry.hidden = false;
+          }, 8000);
+          const onError = event => {
+            if (event.target?.matches?.('script[type="module"]') || event.filename?.includes("/app.js")) {
+              clearTimeout(slow);
+              fail();
+            }
+          };
+          window.addEventListener("error", onError, true);
+          retry.onclick = () => location.reload();
+          cover.finish = ok => {
+            clearTimeout(slow);
+            window.removeEventListener("error", onError, true);
+            if (!ok) return fail();
+            app.inert = false;
+            cover.inert = true;
+            cover.dataset.ready = "";
+            cover.ontransitionend = event => { if (event.target === cover) cover.remove(); };
+            setTimeout(() => cover.remove(), 180);
+          };
+        })();
+      </script>
+      <aside class="side" id="side" aria-label="Projects and chats">
+        <div class="side-head">
+          <span class="brand">
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+              <path class="brand-you" d="M3 15.5 17 4.5" />
+              <path class="brand-ink" d="M3 4.5 17 15.5" />
+            </svg>
+            <span id="brand-name" class="wordmark">abracadabra</span>
+          </span>
+          <button type="button" class="icon-btn" id="side-close" aria-label="Hide the list of chats" title="Hide the list"></button>
+        </div>
+        <div class="side-actions side-nav">
+          <button type="button" class="nav-item" id="new-chat"><span class="btn-label">New chat</span><kbd>⌥N</kbd></button>
+          <button type="button" class="nav-item" id="find" aria-label="Search chats and messages" title="Find a chat or a message (⌘K)"><span class="btn-label">Search</span><kbd>⌘K</kbd></button>
+        </div>
+        <div id="proj-dock" class="proj-dock" role="navigation" aria-label="Quick project switch" hidden></div>
+        <div id="side-tabs" class="seg side-tabs" role="tablist" aria-label="The inbox, your chats, the Studio, or Socials"></div>
+        <button type="button" class="nav-item nav-chief" id="nav-chief" title="One chat across every project's brief, notes, Studio and Socials"></button>
+        <nav id="tree" class="tree" aria-label="The inbox, your chats by project, the Studio's projects, or your social accounts"></nav>
+        <div class="side-foot">
+          <div id="buddies" class="buddies"></div>
+          <button type="button" class="me" id="me" title="What every agent knows about you"></button>
+          <div class="side-dock">
+            <button type="button" id="settings-open" class="side-dock-main" aria-haspopup="dialog" aria-expanded="false" title="Settings — Workspace, Memory, Swarm, Wallpaper & Appearance (⌘,)">
+              <span class="side-dock-left" id="settings-open-label">Settings</span>
+              <span class="side-dock-meta"><span id="settings-dot" class="swarm-dot" hidden aria-hidden="true"></span><kbd>⌘,</kbd></span>
+            </button>
+            <button type="button" id="quick-look" class="icon-btn side-dock-ic" aria-label="Wallpaper and Liquid Glass" title="Wallpaper & Liquid Glass"></button>
+            <button type="button" id="quick-memory" class="icon-btn side-dock-ic" aria-label="Shared memory" title="Shared memory"></button>
+          </div>
+        </div>
+      </aside>
+      <div class="scrim" id="scrim" hidden></div>
+
+      <main id="workbench" hidden></main>
+      <main class="stage" id="stage">
+        <header class="top">
+          <button type="button" class="icon-btn" id="side-open" aria-label="Show the list of chats" title="Show the list"></button>
+          <div class="crumb">
+            <button type="button" id="crumb-project" class="crumb-project" title="Open this project's brief"></button>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <h1 id="crumb-chat" class="crumb-chat" tabindex="0" title="Rename this chat"></h1>
+          </div>
+          <div class="top-tools">
+            <button type="button" id="done-toggle" class="btn" hidden></button>
+            <button type="button" id="hands-open" class="btn" aria-haspopup="menu" hidden></button>
+            <button type="button" id="stage-toggle" class="btn" data-needs-part="studio" aria-pressed="false" title="Open this project's visual canvas alongside chat (⌘\)" hidden></button>
+            <button type="button" id="brief-open" class="btn" aria-pressed="false"></button>
+            <button type="button" id="details-open" class="icon-btn" aria-label="Details of this chat" aria-pressed="false" title="Details of this chat: its agents' memory, what is left of their plans, connectors, files"></button>
+            <button type="button" id="chat-more" class="icon-btn" aria-label="More for this chat" title="More"></button>
+          </div>
+        </header>
+        <p id="offline" class="offline" role="status" hidden>Lost the connection. Trying again.</p>
+
+        <div id="thread" class="thread" tabindex="-1">
+          <div id="blocks" class="blocks" role="log" aria-live="polite"></div>
+        </div>
+
+        <form id="desk" class="desk" autocomplete="off">
+          <div class="desk-in">
+            <div id="ref" class="ref" hidden></div>
+            <p id="flash" class="flash" role="alert" hidden></p>
+            <div class="radiance" id="radiance">
+              <div class="surface">
+                <div id="suggest" class="suggest" role="listbox" aria-label="Agents" hidden></div>
+                <div id="attached" class="attached" role="group" aria-label="Pictures and files on this message" hidden></div>
+                <textarea id="input" rows="1" aria-label="Message"></textarea>
+                <div id="box-row" class="box-row">
+                  <button type="button" class="icon-btn box-plus" id="box-plus" aria-haspopup="menu" aria-label="Add a file or picture" title="Add a file or picture"></button>
+                  <div id="crew-modes" class="crew-modes" role="radiogroup" aria-label="Who answers"></div>
+                  <button type="button" id="crew-fold" class="crew-fold" aria-haspopup="menu" aria-expanded="false"></button>
+                  <button type="button" id="crew-chip" class="crew-chip" aria-haspopup="dialog" aria-expanded="false" title="Who answers, and with what model and effort"></button>
+                  <span class="box-grow"></span>
+                  <button type="button" class="icon-btn box-mic" id="voice-btn" aria-label="Voice" title="Voice" aria-pressed="false" hidden></button>
+                  <button class="send" id="send" type="submit"></button>
+                </div>
+                <input type="file" id="file-pick" multiple hidden />
+              </div>
+            </div>
+          </div>
+        </form>
+      </main>
+
+      <!-- The Studio: everything made in a project on one wall, and a box to make a picture or a video with words. -->
+      <main class="studio" id="studio" hidden>
+        <header class="top studio-top">
+          <button type="button" class="icon-btn" id="studio-side-open" aria-label="Show the list" title="Show the list"></button>
+          <!-- The bar's own room, without the place the window's buttons and the list's button take: what shows in it goes by this width. -->
+          <div class="studio-bar">
+            <div class="crumb">
+              <h1 class="studio-title">Studio</h1>
+              <span class="crumb-sep" aria-hidden="true">/</span>
+              <button type="button" id="studio-project" class="crumb-project" title="Show another project"></button>
+              <template data-studio-classic>
+                <!-- While a film is edited: its name, after the project's. -->
+                <span class="crumb-sep ved-only" aria-hidden="true">/</span>
+                <span id="editor-name" class="ved-name ved-only"></span>
+                <!-- While an ad is made: that it is, after the project's name. -->
+                <span class="crumb-sep run-only" aria-hidden="true">/</span>
+                <span id="run-name" class="run-name run-only">Make an ad</span>
+              </template>
+            </div>
+            <div class="top-tools">
+              <div id="studio-filter" class="seg studio-filter" role="tablist" aria-label="What to show"></div>
+              <button type="button" class="btn" id="studio-library-open" aria-controls="panel" aria-expanded="false" title="Browse assets">Assets</button>
+              <button type="button" class="btn" id="studio-credits" hidden></button>
+              <template data-studio-classic>
+                <button type="button" class="btn ved-only" id="editor-back">Back to the wall</button>
+                <button type="button" class="btn run-only" id="run-back">Back to the wall</button>
+              </template>
+            </div>
+          </div>
+        </header>
+        <div id="wall" class="wall" tabindex="-1"></div>
+        <template data-studio-classic>
+          <!-- The editor: one film on a timeline, cut and captioned on this Mac. It stands where the wall and the box are. -->
+          <section id="editor" class="ved" aria-label="The editor" hidden></section>
+          <!-- Make an ad: a run from a plan to a film, one step in focus. It stands where the wall and the box are. -->
+          <section id="run" class="adrun" aria-label="Make an ad" hidden></section>
+          <!-- Make a picture ad: a run from a few words to a finished picture, one step in focus. It stands there too. -->
+          <section id="picrun" class="adrun" aria-label="Make a picture ad" hidden></section>
+        </template>
+        <form id="make" class="desk make" autocomplete="off">
+          <div class="desk-in">
+            <div id="make-setup" class="make-setup" hidden></div>
+            <p id="make-flash" class="flash" role="alert" hidden></p>
+            <p id="make-note" class="make-note" role="status" hidden></p>
+            <div class="radiance" id="make-radiance">
+              <div class="surface">
+                <div id="make-from" class="make-from" hidden></div>
+                <textarea id="make-input" class="make-input" rows="1" aria-label="What to make"></textarea>
+                <div class="controls">
+                  <div id="make-keys" class="make-keys" role="group" aria-label="How to make it"></div>
+                  <div class="send-side">
+                    <button type="button" class="icon-btn attach" id="make-attach" aria-label="Add pictures, a video or a sound file" title="Add pictures, a video or a sound file from your Mac. You can also drop them on the window."></button>
+                    <button class="send" id="make-send" type="submit"></button>
+                  </div>
+                </div>
+                <input type="file" id="make-pick" accept="image/png,image/jpeg,image/webp" multiple hidden />
+              </div>
+            </div>
+            <!-- Under the box: the way to hand the work to an agent, and under Make what the order will cost about. -->
+            <p class="make-hand"><button type="button" id="make-hand" class="link-btn"></button><span id="make-price" class="make-price" hidden></span></p>
+          </div>
+        </form>
+      </main>
+
+      <!-- Socials: one network at a time. Its board (ideas, what waits to be posted, what is out), and an editor to make a post. -->
+      <main class="socials" id="socials" hidden>
+        <header class="top socials-top">
+          <button type="button" class="icon-btn" id="socials-side-open" aria-label="Show the list" title="Show the list"></button>
+          <div class="socials-bar">
+            <h1 class="studio-title">Socials</h1>
+            <!-- A tab per network: the ones you connected first. -->
+            <div id="net-tabs" class="net-tabs" role="tablist" aria-label="Your networks"></div>
+            <div class="top-tools">
+              <button type="button" class="btn" id="socials-link" aria-haspopup="menu" hidden></button>
+            </div>
+          </div>
+        </header>
+        <div id="deck" class="deck" tabindex="-1"></div>
+        <!-- The editor: a post in the making, beside its drafts. It stays away until you ask for it. -->
+        <form id="post" class="post-editor" autocomplete="off" aria-label="A post" hidden>
+          <header class="edit-head">
+            <h2 class="deck-head" id="post-title"></h2>
+            <button type="button" class="icon-btn" id="post-close" aria-label="Close" title="Close. What is in it is kept as a draft."></button>
+          </header>
+          <div class="edit-scroll">
+            <div class="edit-body">
+              <div class="edit-side">
+                <div id="post-preview" class="edit-preview"></div>
+                <!-- A TikTok video's cover: the frame you pick. -->
+                <div id="post-cover" class="edit-cover" hidden></div>
+                <div id="post-media" class="post-media"></div>
+              </div>
+              <!-- TikTok's editor follows TikTok's own post screen: the title of slides, the description, how it goes
+                   out, the sound, then who can watch it, what people may do and the labels. -->
+              <div class="edit-main">
+                <!-- A TikTok is the video or the slides, not the caption: its plan (kind, hook, script or slides).
+                     It stands on top until the draft has its pictures or its video; then it folds away, to the end. -->
+                <div id="post-slide" class="edit-slide" hidden></div>
+                <button type="button" id="post-plan-key" class="edit-fold" aria-expanded="false" aria-controls="post-plan" hidden></button>
+                <div id="post-plan" class="edit-plan" hidden></div>
+                <!-- TikTok slides have a title of their own: the bold line above the description. -->
+                <div id="post-name" class="edit-name" hidden>
+                  <label class="edit-label" for="post-name-input">Title</label>
+                  <input type="text" id="post-name-input" class="edit-input edit-name-input" maxlength="90" autocomplete="off" placeholder="The bold line above the description" />
+                  <p class="edit-under"><span id="post-name-count" class="post-count"></span></p>
+                </div>
+                <label class="edit-label" id="post-words-label" for="post-input">Caption</label>
+                <textarea id="post-input" class="edit-input" rows="3" aria-label="What to post"></textarea>
+                <!-- Under the words: how much room is left on the tightest network. -->
+                <p class="edit-under"><span id="post-count" class="post-count" hidden></span></p>
+                <!-- LinkedIn: the post as its feed shows it, cut where "…see more" comes. -->
+                <div id="post-feed" class="edit-feed" hidden></div>
+                <!-- TikTok: how it goes out. From here, or finished in the TikTok app: each way says what it carries. -->
+                <div id="post-route" class="edit-route" role="radiogroup" aria-label="How it goes out" hidden></div>
+                <!-- The sound of a TikTok, with the list of trending tracks when it is open. -->
+                <div id="post-sound" class="edit-rows edit-sound" hidden></div>
+                <div id="post-rows" class="edit-rows"></div>
+                <div class="edit-row" id="post-to-row" hidden>
+                  <span class="edit-label">Post on</span>
+                  <div id="post-to" class="post-to edit-keys" role="group" aria-label="Where it goes"></div>
+                </div>
+              </div>
+            </div>
+            <div id="post-shelf" class="edit-shelf" hidden></div>
+          </div>
+          <!-- The foot: what is in the way of posting (or that nothing goes out by itself), and the keys. -->
+          <footer class="edit-foot"><span id="post-hint" class="post-hint"></span><div id="post-send-side" class="send-side"></div></footer>
+          <input type="file" id="post-pick" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/quicktime" multiple hidden />
+        </form>
+        <p id="post-flash" class="flash socials-flash" role="alert" hidden></p>
+      </main>
+
+      <aside class="panel" id="panel" aria-label="Details" hidden></aside>
+    </div>
+
+    <dialog id="palette" class="palette" aria-label="Find a chat or a message">
+      <input id="palette-input" type="text" placeholder="Find a chat or a message" aria-label="Find a chat or a message" autocomplete="off" spellcheck="false" />
+      <div id="palette-list" class="palette-list" role="listbox"></div>
+    </dialog>
+    <dialog id="settings-sheet" class="settings-sheet glass-pop" aria-label="Settings">
+      <div class="settings-shell">
+        <nav class="settings-nav" aria-label="Settings sections">
+          <p class="settings-nav-title">Settings</p>
+          <button type="button" class="settings-nav-item" id="settings-general" data-section="general" title="Theme, text size, glass and alerts"></button>
+          <button type="button" class="settings-nav-item" id="look-open" data-section="look" title="Liquid Glass wallpaper and depth"></button>
+          <button type="button" class="settings-nav-item" id="settings-parts" data-section="parts" title="Switch the Studio, Socials and the other parts on or off"></button>
+          <p class="settings-nav-label">Intelligence</p>
+          <button type="button" class="settings-nav-item" id="settings-agents" data-section="agents" title="Every agent, its sign-in, key and models"></button>
+          <button type="button" class="settings-nav-item" id="settings-connections" data-section="connections" data-needs-part="connections" title="Connected tools and agent connectors"></button>
+          <button type="button" class="settings-nav-item" id="settings-skills" data-section="skills" hidden></button>
+          <button type="button" class="settings-nav-item" id="swarm-open" data-section="swarm" title="Swarm crews: a lead and its workers"></button>
+          <button type="button" class="settings-nav-item" id="memory-open" data-section="memory" title="The notes every agent can look things up in"></button>
+          <button type="button" class="settings-nav-item" id="tools-open" data-section="tools" data-needs-part="tools" title="Personal tools you and your agents can build and run"></button>
+          <p class="settings-nav-label">This Mac</p>
+          <button type="button" class="settings-nav-item" id="phone-open" data-section="phone" data-needs-part="phone" title="Connect your phone via QR over Wi-Fi, Tailscale, or tunnel"></button>
+          <button type="button" class="settings-nav-item" id="keys-open" data-section="keys" title="Every key that does something"></button>
+          <button type="button" class="settings-nav-item" id="guide-open" data-section="guide" title="Quick tour of abracadabra features" hidden></button>
+        </nav>
+        <section class="settings-main">
+          <button type="button" class="icon-btn settings-close" id="settings-close" aria-label="Close settings" title="Close (Esc)"></button>
+          <div id="settings-content" class="settings-content"></div>
+        </section>
+      </div>
+    </dialog>
+    <dialog id="viewer" class="viewer" aria-label="Picture"></dialog>
+    <div id="menu" class="menu" popover role="menu"></div>
+    <div id="models" class="menu picker picker-models" popover></div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <!-- The app was updated under this page: one press loads the new one. -->
+    <button type="button" id="updated" class="updated" hidden><span>The app was updated</span> <b>Reload</b></button>
+    <!-- A newer release than the app that runs (web/ui/new-version.js). -->
+    <button type="button" id="new-version" class="updated new-version" hidden><span></span> <b>Get it</b></button>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

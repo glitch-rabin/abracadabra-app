@@ -1,0 +1,80 @@
+.wb-dialog.gr-dialog.gs-dialog {
+  width:min(708px,calc(100vw - 26px));
+  max-height:calc(100dvh - 28px);
+  overflow:auto;
+  padding:clamp(14px,3vw,22px);
+  font-size:var(--t-body,13px);
+}
+.gs-dialog .gs-stage {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  place-items:center;
+  border-radius:10px;
+  background:var(--fill);
+  overflow:hidden;
+}
+.gs-stage canvas {
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:min(51dvh,400px);
+  border-radius:9px;
+}
+.gs-options, .gs-actions, .gs-buttons, .gs-name {
+  display:flex;
+  gap:9px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.gs-options, .gs-actions { justify-content:space-between; }
+.gs-options { padding:16px 0; border-bottom:1px solid var(--line); }
+.gs-actions { padding-top:16px; }
+.gs-dialog .gs-size {
+  color:var(--ink-2);
+  font:400 var(--t-small,12px)/1.4 "Growth Mono",var(--mono);
+  letter-spacing:-.02em;
+}
+.gs-name { cursor:pointer; color:var(--ink-2); min-height:32px; }
+.gs-name input { width:15px; height:15px; margin:0; accent-color:var(--you); cursor:pointer; }
+.gs-buttons { margin-left:auto; }
+.gs-buttons .gr-btn { min-height:34px; }
+.gs-sizes { padding:3px; display:flex; background:var(--fill); border-radius:9px; }
+.gs-sizes label { display:flex; position:relative; cursor:pointer; }
+.gs-sizes input { position:absolute; opacity:0; width:1px; height:1px; margin:0; }
+.gs-sizes span {
+  display:flex;
+  padding:6px 10px;
+  align-items:center;
+  gap:7px;
+  color:var(--ink-2);
+  font:530 var(--t-small,12px)/1.4 var(--font);
+  border-radius:6px;
+  transition:color .15s,background .15s,box-shadow .15s;
+}
+.gs-sizes span::before {
+  content:"";
+  width:14px;
+  height:9px;
+  border:1.35px solid currentColor;
+  border-radius:2px;
+}
+.gs-sizes input[value=square] + span::before { width:11px; height:11px; }
+.gs-sizes input:checked + span {
+  color:var(--ink);
+  background:var(--surface);
+  box-shadow:0 1px 3px #0002,0 0 0 1px var(--line);
+}
+.gs-sizes input:focus-visible + span { outline:2px solid var(--ink-2); outline-offset:2px; }
+.gs-feedback:not(:empty) { display:block; margin-top:12px; color:var(--ink-2); text-align:right; }
+@media (max-width:500px) {
+  .gs-dialog .gs-options { padding:12px 0; }
+  .gs-dialog .gs-actions { padding-top:8px; }
+  .gs-dialog .gs-size { margin-left:auto; font-size:11px; }
+  .gs-dialog .gs-sizes span { padding:7px; }
+  .gs-dialog .gs-buttons { width:100%; }
+  .gs-dialog .gs-buttons button { flex:1; min-height:40px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .gs-sizes span { transition:none; }
+}

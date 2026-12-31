@@ -1,0 +1,28 @@
+/* Confirmation and draft review use a sheet in both WebKit and the browser. */
+.review-sheet {
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: 85dvh;
+  padding: 1.3rem;
+  border-radius: 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  box-shadow: 0 20px 70px rgb(0 0 0 / .34);
+  -webkit-app-region: no-drag;
+}
+.review-sheet::backdrop { background: rgb(0 0 0 / .32); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.review-sheet h2 { margin: 0; font-size: 1.12rem; line-height: 1.3; letter-spacing: -.025em; }
+.review-sheet p { margin: .42rem 0 0; color: var(--ink-2); font-size: .88rem; line-height: 1.45; }
+.review-sheet textarea {
+  margin-top: .9rem; padding: .75rem; background: var(--ground); color: inherit;
+  border: 1px solid var(--line); border-radius: .7rem; resize: vertical;
+  font: inherit; line-height: 1.5; width: 100%; min-height: min(12rem,38dvh);
+}
+.review-sheet footer { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin-top:1.2rem; }
+.review-sheet small { color: var(--ink-3); font-variant-numeric: tabular-nums; margin-right:auto; }
+.review-sheet footer .btn:last-child { background:var(--you); color:var(--you-ink); font-weight:600; }
+.review-sheet footer .btn:disabled { opacity:.5; }
+.draft-schedule .draft-time {display:flex; gap:.5rem; margin-top:1rem;}
+.draft-schedule :is(input,select) {padding:.45rem; min-width:0; flex:1; border:1px solid var(--line); background:var(--ground); color:inherit; border-radius:.55rem;}
+.draft-schedule details {margin-top:.75rem;overflow-wrap:anywhere; font-size:.875rem;}
+.draft-schedule summary {cursor:pointer;}

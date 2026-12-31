@@ -1,0 +1,74 @@
+/* The website's voice in the app, and no more than that: this one file, loaded last. Take the line out of index.html
+   and the app is back in the Mac's own look.
+   - The app's own headings are set in the serif of the site. What people and agents write stays in the Mac's typeface.
+   - One word on the first screen is made of the same cells as the paint.
+   - Bone and black in place of cool grey and white. The yellow is the site's yellow.
+   - The wallpaper "Paint": the site's paint, still, and dark enough to work in front of. It is one to pick: a new Mac starts on a horizon. */
+@font-face { font-family: "Instrument Serif"; src: url("/fonts/instrument-serif.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist Pixel"; src: url("/fonts/geist-pixel.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --pixel: "Geist Pixel", ui-monospace, "SF Mono", Menlo, monospace;
+  --window: #edece5;
+  --ground: #f3f2ec;
+  --surface: #fdfdfa;
+  --tile: #fefefc;
+  --raise: #e6e5dd;
+  --code: #f1f0e9;
+  --ink: #171715;
+  --you: #ffd60a;
+}
+
+/* Dark: the same two selectors as in styles.css and tokens.css. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --window: #131312;
+    --ground: #1c1c1a;
+    --surface: #181817;
+    --ink: #f3f2ec;
+    --you: #ffd60a;
+    --you-soft: rgb(255 214 10 / 0.16);
+    --you-edge: rgb(255 214 10 / 0.6);
+    --you-lamp: #ffd60a;
+    --caret: #ffd60a;
+  }
+}
+:root[data-theme="dark"] {
+  --window: #131312;
+  --ground: #1c1c1a;
+  --surface: #181817;
+  --ink: #f3f2ec;
+  --you: #ffd60a;
+  --you-soft: rgb(255 214 10 / 0.16);
+  --you-edge: rgb(255 214 10 / 0.6);
+  --you-lamp: #ffd60a;
+  --caret: #ffd60a;
+}
+
+/* The app's own headings. The serif is narrow and light, so it is set larger. */
+#desk .hero h2 { font: 400 2.375rem / 1.08 var(--serif); letter-spacing: -0.012em; }
+#desk .hero h2 .px { font: 400 0.84em / 1 var(--pixel); letter-spacing: -0.03em; }
+.welcome h1 { font: 400 2.125rem / 1.06 var(--serif); letter-spacing: -0.012em; }
+.wall-empty h2,
+.is-workspace .wall-empty h2 { font: 400 1.875rem / 1.12 var(--serif); letter-spacing: -0.01em; }
+:root .gr-page .gf-start h1 { /* its own file comes later than this one: hence :root */ font: 400 clamp(1.75rem, 4.2cqi, 2.5rem) / 1.08 var(--serif); letter-spacing: -0.012em; }
+:root .wb-starter h1 { font: 400 clamp(1.75rem, 4cqi, 2.25rem) / 1.1 var(--serif); letter-spacing: -0.012em; }
+.settings-head h2,
+.settings-content > .panel-head h2 { font: 400 1.4375rem / 1.1 var(--serif); letter-spacing: -0.005em; }
+
+/* The wallpaper "Paint". Its dots stay whole: two points each, three in a very large window, never smoothed. */
+:root[data-wallpaper="paint"] .wallpaper-layer {
+  inset: 0;
+  background: #0d0c0c url("/wallpapers/paint.webp") center bottom / 1920px 1200px repeat-x;
+  image-rendering: pixelated;
+  transform: none;
+}
+:root[data-theme="light"][data-wallpaper="paint"] .wallpaper-layer { background-color: #f3f2ec; background-image: url("/wallpapers/paint-light.webp"); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"])[data-wallpaper="paint"] .wallpaper-layer { background-color: #f3f2ec; background-image: url("/wallpapers/paint-light.webp"); }
+}
+@media (min-width: 1921px), (min-height: 1201px) {
+  :root[data-wallpaper="paint"] .wallpaper-layer { background-size: 2880px 1800px; }
+}
+.wp-swatch.is-paint { background-image: url("/wallpapers/paint.webp"); background-position: 70% 100%; background-size: 240% auto; }

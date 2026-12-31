@@ -1,0 +1,51 @@
+{
+  "name": "sayabracadabra",
+  "private": true,
+  "version": "0.1.0",
+  "description": "abracadabra: one desk on your Mac for the AI agents you already pay for, each on its own sign-in.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "abracadabra": "bin/abracadabra.mjs",
+    "sayabracadabra": "bin/abracadabra.mjs"
+  },
+  "files": [
+    "bin",
+    "server",
+    "!server/tests",
+    "web",
+    "mac",
+    "!mac/tests",
+    "scripts/install-mac.sh",
+    "scripts/uninstall-mac.sh",
+    "scripts/install-rules.mjs",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "THIRD-PARTY.md"
+  ],
+  "scripts": {
+    "start": "node bin/abracadabra.mjs",
+    "open": "node bin/abracadabra.mjs",
+    "doctor": "node bin/abracadabra.mjs doctor",
+    "test": "node --test \"server/tests/*.test.mjs\"",
+    "test:mac": "zsh mac/tests/run.sh",
+    "test:page": "node --test \"tests/page/*.test.mjs\""
+  },
+  "dependencies": {
+    "@agentclientprotocol/claude-agent-acp": "0.114.0",
+    "@agentclientprotocol/codex-acp": "2.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/glitch-rabin/abracadabra-app.git"
+  },
+  "homepage": "https://github.com/glitch-rabin/abracadabra-app#readme",
+  "bugs": {
+    "url": "https://github.com/glitch-rabin/abracadabra-app/issues"
+  }
+}

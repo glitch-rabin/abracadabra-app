@@ -1,0 +1,246 @@
+/* The poster sheet shares the app's glass and accent. Artwork stays opaque. */
+.sb-root {
+  container: studio / inline-size;
+  width: min(100%, 1150px);
+  min-height: 100%;
+  padding: clamp(18px, 2.6cqi, 32px) clamp(20px, 3.8cqi, 36px) 26px;
+  margin: 0 auto;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  font: 400 var(--t-body) / 1.4 var(--font);
+}
+.sb-root [hidden] {display: none}
+.sb-head, .sb-tools, .sb-action, .sb-bar, .sb-caption, .sb-line, .sb-segments, .sb-mobile, .sb-brief summary {
+  display: flex;
+  align-items: center;
+}
+.sb-head, .sb-bar {justify-content: space-between; gap: 10px}
+.sb-head h2 {
+  font: 600 clamp(18px, 2.6cqi, 23px) / 1.2 var(--font);
+  letter-spacing: -.55px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sb-tools {gap: 4px}
+.sb-action {
+  min-height: 30px;
+  gap: 6px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  border-radius: 8px;
+  text-decoration: none;
+  justify-content: center;
+  transition: background-color .14s, color .14s;
+}
+.sb-action:hover, .sb-action[aria-pressed="true"] {
+  background: var(--hover);
+  color: var(--ink);
+}
+.sb-tools .sb-action {font-size: 13px}
+.sb-tools .sb-action:last-child {background: var(--glass-2);box-shadow: var(--glass-shine)}
+.sb-tools .sb-action:last-child:hover {background: var(--selected)}
+.sb-brief {margin-top: 9px; color: var(--ink-2); overflow-wrap: anywhere}
+.sb-brief summary {gap: 5px; cursor: pointer; list-style: none}
+.sb-brief summary::-webkit-details-marker {display:none}
+.sb-brief svg {flex: none}
+.sb-brief:not([open]) svg {transform: rotate(-90deg)}
+.sb-brief:not([open]) span {overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+.sb-stale {display: flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--ink-2); font-size: 12px}
+.sb-stale svg {flex: none; color: var(--you-lamp)}
+.sb-stale button {font-weight: 550; color: var(--ink); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; padding: 5px 0}
+.sb-bar {margin-top: 21px}
+.sb-segments, .sb-mobile {padding: 2px; border-radius: 10px; background: var(--hover); gap: 1px}
+.sb-segments .sb-action, .sb-mobile .sb-action {min-height: 27px; font-variant-numeric: tabular-nums}
+.sb-segments .sb-action[aria-pressed="true"], .sb-mobile .sb-action[aria-pressed="true"] {
+  background: var(--tile);
+  box-shadow: 0 1px 4px #0002;
+}
+.sb-mobile {display: none}
+.sb-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 2.7cqi;
+  padding: clamp(22px, 3.8cqi, 44px) 5px;
+}
+.sb-print {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  flex: 0 1 auto;
+  text-align: left;
+}
+.sb-image {
+  display: block;
+  border-radius: 5px;
+  box-shadow: 0 2px 3px #0002,0 14px 28px -12px #0004;
+  transition: box-shadow .18s var(--ease), transform .18s var(--ease);
+}
+.sb-image img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(235px, 48dvh, 520px);
+  display: block;
+  border-radius: inherit;
+}
+.sb-print[aria-pressed="true"] .sb-image {
+  outline: 2px solid var(--you);
+  outline-offset: 3px;
+}
+.sb-print:focus-visible {outline-offset: 8px; border-radius: 4px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .sb-print[aria-pressed="false"]:hover .sb-image {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 7px #0002, 0 18px 32px -10px #0005;
+  }
+}
+.sb-caption {
+  margin-top: 14px;
+  gap: 7px;
+  line-height: 20px;
+  color: var(--ink-2);
+  font-weight: 530;
+  white-space: nowrap;
+}
+.sb-print[aria-pressed="true"] .sb-caption {color: var(--ink)}
+.sb-name {overflow: hidden; text-overflow: ellipsis}
+.sb-side {margin-left: auto; color: var(--ink-3); font-weight: 400; font-size: 12px}
+.sb-dot {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.sb-print[aria-pressed="true"] .sb-dot {
+  background: var(--you);
+  color: var(--you-ink);
+  box-shadow: none;
+}
+.sb-compare {gap: 4cqi}
+.sb-compare .sb-dot {display: none}
+.sb-compare .sb-caption {font-size: 12px}
+.sb-editor {
+  width: min(100%, 660px);
+  margin: 0 auto;
+  padding: 11px 13px 13px;
+  border-radius: 20px;
+  background: var(--prompt);
+  box-shadow: var(--glass-shine), var(--glass-drop);
+  backdrop-filter: var(--glass-blur);
+}
+.sb-line {gap: 2px}
+.sb-files {position: relative}
+.sb-files summary {list-style: none; cursor: pointer}
+.sb-files summary::-webkit-details-marker {display: none}
+.sb-files[open] summary {background: var(--selected)}
+.sb-files > div {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 1;
+  min-width: max-content;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.sb-files small {display: block; margin: 5px 10px; font-size: 11px; color: var(--ink-3)}
+.sb-files > div .sb-action {justify-content: start; width: 100%}
+.sb-key {margin-left: 6px; font-weight: 550; font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.sb-versions {
+  margin-left: 7px;
+  font: 500 12px / 1.3 var(--font);
+  background: var(--hover);
+  color: var(--ink);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 4px 5px;
+}
+.sb-versions option {background: var(--surface)}
+.sb-editor .sb-line:first-child {height: 24px}
+.sb-editor .sb-line:first-child button, .sb-next {margin-left: auto}
+.sb-next.btn {font-size: 13px; min-height: 33px; padding: 0 16px; font-weight: 550}
+.sb-next.btn:hover {background: color-mix(in srgb, var(--you) 83%, white)}
+.sb-next:disabled {opacity: .5; cursor: default}
+.sb-title, .sb-note {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--ink);
+  caret-color: var(--caret);
+  padding: 7px 6px;
+  margin: 3px 0 10px;
+}
+.sb-title {font-size: 16px; letter-spacing: -.25px}
+.sb-note {background: var(--hover); resize: vertical}
+.sb-title:focus, .sb-note:focus {outline: none; box-shadow: inset 0 -1px 0 var(--line-strong)}
+.sb-status:not(:empty) {display: block; margin: 9px 6px 0; color: var(--ink-2); font-size: 12px}
+@container studio (max-width: 605px) {
+  .sb-caption {font-size: 12px;gap: 4px}
+  .sb-side {font-size: 11px}
+  .sb-head h2 {font-size: 18px}
+  .sb-tools .sb-action {font-size: 12px; padding: 0 6px}
+}
+@container studio (min-width: 511px) and (max-width: 650px) {
+  .sb-stage:not(.sb-compare) .sb-side {display: none}
+}
+@container studio (max-width: 510px) {
+  .sb-actions > button, .sb-files summary {min-height: 36px}
+  .sb-mobile {display: flex; align-self: center; margin-top: 14px}
+  .sb-print[aria-pressed="false"] {display: none}
+  .sb-stage {padding: 20px 0}
+  .sb-image img {max-height: clamp(205px, 40dvh, 365px)}
+  .sb-segments .sb-action, .sb-mobile .sb-action {padding: 0 8px}
+  .sb-compare .sb-caption {display: block}
+  .sb-compare .sb-side {display: block}
+  .sb-bar {margin-top: 14px}
+}
+@container studio (max-width: 390px) {
+  .sb-head {flex-wrap: wrap; gap: 6px}
+  .sb-head h2 {flex: 1 1 158px}
+  .sb-head .sb-tools svg, .sb-segments .sb-action svg {display: none}
+  .sb-segments .sb-action {padding: 0 6px}
+  .sb-editor {padding: 10px 9px}
+  .sb-editor .sb-action {padding: 0 6px}
+  .sb-actions > .sb-action svg, .sb-files summary svg {display: none}
+  .sb-actions > .sb-action {min-width: 40px}
+  .sb-next.btn {font-size: 12px; padding: 0 10px}
+}
+
+.sb-provider-slot {display:flex; min-width:0}
+#menu[data-from="studio-sources"] {
+  max-height: min(36rem, calc(100dvh - 1rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.sb-tools .sb-provider {
+  position:relative;
+  cursor:pointer;
+  display:flex;
+  max-width:min(29cqi, 12rem);
+  background-color:transparent;
+  box-shadow:none;
+}
+.sb-tools .sb-provider:hover {background-color:var(--hover)}
+.sb-provider img {border-radius:4px;object-fit:contain;flex:none}
+.sb-provider .ct-choice {min-width:0;white-space:nowrap}
+.sb-provider select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;appearance:none}
+.sb-provider:focus-within {outline:2px solid currentColor;outline-offset:2px}
+@container studio (max-width: 34rem) {
+  .sb-tools {max-width:100%;flex-wrap:wrap}
+  .sb-tools .sb-action {padding-inline:7px}
+}

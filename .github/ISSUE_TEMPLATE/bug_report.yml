@@ -1,0 +1,59 @@
+name: Bug report
+description: Something does not work the way the docs say.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. One problem per report, please.
+        A security problem does not belong here: see SECURITY.md.
+  - type: textarea
+    id: doctor
+    attributes:
+      label: What doctor says
+      description: |
+        Run `npm run doctor` in the code folder and paste what it prints. It holds your abracadabra, Node and macOS versions, and one fixed word for each agent the app comes with. It holds no folder, account, address or error text.
+        Do not paste what `npm run doctor -- --details` prints. That one names your folders and programs, and is for you alone.
+        If it does not run, write the three versions here yourself.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where you opened it
+      options:
+        - A browser
+        - The Mac window
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: What you did, one step per line, from a fresh start if you can.
+      placeholder: |
+        1. Started with `npm run open`
+        2. Pressed Sign in on Claude
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: The words on the screen, and a picture if it is something you can see.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (optional)
+      description: The last lines of the agent's log in `logs/` in your data folder. Read them first and take out anything private.
+      render: text

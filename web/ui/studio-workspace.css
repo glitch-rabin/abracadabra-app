@@ -1,0 +1,263 @@
+/* Native Studio • the gallery and the composer share one project. */
+#studio.is-workspace {
+  --studio-pad: clamp(1rem,2.3vw,2.5rem);
+  --studio-rule: color-mix(in srgb, var(--ink) 10%, transparent);
+  grid-template-rows: auto auto minmax(0,1fr) auto;
+  overflow:hidden;
+}
+.is-workspace .studio-top {padding-inline-end:var(--studio-pad)}
+.is-workspace .studio-bar {gap:.75rem}
+.is-workspace .studio-bar .crumb-project {max-width:min(24rem,100%)}
+.is-workspace .top-tools {gap:.3125rem}
+.is-workspace .studio-command,.is-workspace :is(#studio-library-open,#studio-credits) {
+  background:none;
+  color:var(--ink-2);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  gap:.4375rem;
+  min-width:2rem;
+  height:2rem;
+  padding:0 .55rem;
+  border-radius:8px;
+  font:500 .8125rem/1.15 var(--font);
+  box-shadow:none;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.is-workspace #studio-credits {font-variant-numeric:tabular-nums;font-size:.75rem}
+.is-workspace :is(.studio-command,#studio-library-open,#studio-credits):hover,
+.is-workspace .studio-command[aria-pressed=true] {background:var(--hover);color:var(--ink)}
+.is-workspace .studio-command:focus-visible,.is-workspace .make-pill:focus-visible,
+.is-workspace .seg-item:focus-visible {outline:2px solid var(--caret);outline-offset:-2px}
+.studio-toolbar {
+  grid-area:2/1;
+  margin-inline:var(--studio-pad);
+  display:flex; align-items:center; gap:.5rem; min-width:0;
+  min-height:3.15rem; padding-block:.25rem;
+  border-bottom:1px solid var(--studio-rule);
+}
+.studio-toolbar #studio-filter {
+  background:transparent;box-shadow:none;backdrop-filter:none;
+  display:flex;align-items:center;gap:clamp(.5rem,1.7cqi,1.6rem);
+  padding:0;margin:0;min-width:0;border-radius:0;
+  height:2.625rem;flex:1;overflow:auto;scrollbar-width:none;
+}
+.studio-toolbar #studio-filter .seg-item {
+  padding:0 .125rem; position:relative;
+  flex:none; height:100%; color:var(--ink-2); background:none;
+  border-radius:0;box-shadow:none;font-size:.84375rem;font-weight:500;
+}
+.studio-toolbar #studio-filter .seg-item:is(:hover,[aria-selected="true"]) {color:var(--ink)}
+.studio-toolbar #studio-filter .seg-item[aria-selected="true"] {font-weight:625}
+.studio-toolbar #studio-filter .seg-item[aria-selected="true"]::after {
+  content:"";position:absolute;inset:auto .125rem 0;height:2px;background:var(--ink);border-radius:1px;
+}
+.studio-browse,.studio-find {display:flex;align-items:center;gap:.25rem;color:var(--ink-2)}
+.studio-browse {flex:none}
+.studio-total {font-size:.75rem;font-variant-numeric:tabular-nums;color:var(--ink-2);padding-inline:.5rem}
+.studio-find {
+  height:2rem;border-radius:8px;background:color-mix(in srgb,var(--ink) 5%,transparent);
+  padding:0 .5rem; gap:.5rem; margin-right:.25rem;cursor:text;
+}
+.studio-find:focus-within {box-shadow:inset 0 0 0 1.5px var(--caret)}
+.studio-find input {
+  appearance:none;outline:none;border:0;background:none;
+  width:clamp(7rem,14cqi,13rem);min-width:0;color:var(--ink);
+  font:400 .8125rem/1.4 var(--font);caret-color:var(--caret);
+}
+.studio-find input::placeholder,.is-workspace .make-input::placeholder {color:var(--ink-2);opacity:1}
+.is-workspace .wall {
+  grid-area:3/1; min-height:0;
+  padding:0 var(--studio-pad) .875rem; mask-image:none;
+  scrollbar-width:thin; scroll-padding-block:1.5rem;
+}
+.is-workspace .wall-day {max-width:none}
+.is-workspace .wall-day + .wall-day {margin-top:.25rem}
+.is-workspace .wall-head {
+  margin:0; padding:1.125rem .125rem .7rem;
+  color:var(--ink-2);font-size:.78125rem;font-weight:560;letter-spacing:-.005em;
+}
+.is-workspace .wall-row {--row:clamp(10rem,19cqi,15.75rem);gap:.5rem}
+.is-workspace.is-compact .wall-row {--row:clamp(8.75rem,12cqi,10rem);gap:.375rem}
+.is-workspace .tile {border-radius:10px;box-shadow:none;isolation:isolate}
+.is-workspace .tile.is-job {min-width:min(15rem,100%);max-width:100%}
+.is-workspace .tile.is-failed {height:max(var(--row),10rem)}
+.is-workspace .tile-kind {border-radius:6px;gap:.28rem;font-size:.6875rem}
+.is-workspace .tile .tile-foot {padding:.75rem .625rem .625rem;padding-top:2.25rem}
+/* The file label has its own line below the preview. Keep
+   the compact wall image-only and the entire regular tile a single target. */
+.studio-file {display:none}
+.is-workspace:not(.is-compact) .wall-row {gap:.75rem}
+.is-workspace:not(.is-compact) .tile:has(> .studio-file) {
+  --caption:2rem;
+  height:calc(var(--row) + var(--caption));
+  padding-bottom:var(--caption);
+  min-width:min(8.5rem,100%);
+  background:transparent;
+}
+.is-workspace:not(.is-compact) .tile > :is(img,video,.tile-page) {
+  border-radius:inherit;
+  background:var(--raise);
+}
+.is-workspace:not(.is-compact) .studio-file {
+  position:absolute;
+  inset:auto .125rem 0;
+  height:var(--caption);
+  display:flex;
+  align-items:center;
+  gap:.375rem;
+  font:500 var(--t-small)/1.3 var(--font);
+  color:var(--ink);
+}
+.studio-file .buddy {width:1rem;height:1rem;flex:none}
+.studio-file > :last-child {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.is-workspace:not(.is-compact) .tile:has(> .studio-file) .tile-foot {
+  bottom:var(--caption);
+  border-radius:0 0 10px 10px;
+  background:linear-gradient(transparent,rgb(0 0 0 / .82));
+}
+.is-workspace:not(.is-compact) .tile-foot:is(.is-name-only),
+.is-workspace:not(.is-compact) .tile-foot .buddy {display:none}
+.is-workspace:not(.is-compact) .tile .tile-name {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  white-space:normal;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.is-workspace:not(.is-compact) .is-video .studio-batch {bottom:calc(var(--caption) + .5rem)}
+.is-workspace .tile .tile-open:focus-visible {outline:none}
+.is-workspace .tile .tile-open:focus-visible::after {
+  content:"";
+  position:absolute;
+  inset:0 0 var(--caption,0px);
+  border-radius:inherit;
+  outline:2px solid white;
+  outline-offset:-3px;
+  box-shadow:inset 0 0 0 4px rgb(0 0 0 / .78);
+}
+.is-workspace:not(.is-compact) .tile:has(.studio-choose[aria-pressed=true]) .studio-file {
+  color:var(--you-lamp);
+}
+.is-workspace .tile .studio-command:focus-visible {
+  outline:2px solid white;
+  outline-offset:1px;
+  box-shadow:0 0 0 4px rgb(0 0 0 / .8);
+}
+.studio-tile-actions {
+  position:absolute; right:.5rem; top:.5rem; display:flex;
+  justify-content:end;flex-wrap:wrap; gap:.25rem;
+  max-width:calc(100% - 1rem);pointer-events:none;
+}
+.is-workspace .studio-tile-actions .studio-command {
+  width:1.875rem; min-width:1.875rem; height:1.875rem;
+  color:white;background:rgb(15 15 17 / .75);backdrop-filter:blur(12px);
+  opacity:0;pointer-events:none;transition:opacity 130ms ease-out;
+}
+.is-workspace .tile:is(:hover,:focus-within) .studio-command,
+.is-workspace .studio-pin[aria-pressed=true] {opacity:1;pointer-events:auto}
+.is-workspace .studio-tile-actions .studio-command:hover {background:rgb(16 16 18 / .94)}
+.is-workspace .studio-tile-actions .studio-pin[aria-pressed=true] {color:var(--you)}
+.is-workspace .wall-empty {min-height:100%;padding:1.25rem 0;margin:0 auto;align-content:center}
+.is-workspace :is(.studio-toolbar,.wall-head,.wall-empty) {position:relative;z-index:1}
+#studio.is-workspace:has(.studio-select-bar:not([hidden])) #make {max-height:32dvh}
+.is-workspace .wall-empty h2 {font-size:1.35rem;letter-spacing:-.027em;overflow-wrap:anywhere}
+.is-workspace .wall-empty-line {color:var(--ink-2);font-size:.875rem}
+.is-workspace .wall-starts {gap:.5rem}
+.is-workspace .wall-starts button {border-radius:8px;background:var(--hover);box-shadow:none}
+.is-workspace .wall-starts button:hover {background:var(--selected)}
+#studio.is-workspace #make {
+  --make-inset:.8rem; /* Keep the estimate directly under the Make button. */
+  grid-area:4/1; padding:.875rem var(--studio-pad) .8rem;
+  max-height:65dvh; overflow-y:auto; scrollbar-width:thin;
+  border-top:1px solid var(--studio-rule);
+}
+.is-workspace #make .desk-in {max-width:64rem; min-width:0; grid-template-columns:minmax(0,1fr);gap:.5rem}
+.is-workspace #make .radiance,.is-workspace #make .surface {border-radius:17px}
+.is-workspace #make .surface {
+  background:color-mix(in srgb,var(--tile) 85%,transparent);
+  padding:.875rem var(--make-inset) .7rem;
+  box-shadow:var(--glass-shine),0 6px 18px -12px rgb(0 0 0 / .35);
+}
+.is-workspace #make .radiance:not(:focus-within)::before {opacity:0}
+.is-workspace #make:not(.is-drop) .radiance:not(:focus-within)::after {opacity:0}
+.is-workspace #make .make-input {
+  padding:.12rem .3rem; font-size:.96875rem;line-height:1.48;
+  min-height:2.65rem;max-height:22dvh;
+}
+.is-workspace #make .controls {align-items:center;gap:.5rem;margin-top:.5rem}
+.is-workspace #make .make-keys {
+  flex:1 1 auto;min-width:0;gap:.25rem;
+}
+.is-workspace #make .make-kind {
+  background:var(--hover);box-shadow:none;border-radius:9px;padding:2px;margin-right:.25rem;height:2.125rem;
+}
+.is-workspace #make .make-kind .seg-item {padding-inline:.75rem;border-radius:7px;font-size:.8125rem}
+.is-workspace #make .make-kind .seg-item[aria-selected=true] {background:var(--tile);box-shadow:0 1px 3px rgb(0 0 0 / .12)}
+.is-workspace #make .make-pill {
+  height:2rem;min-width:0;max-width:100%;padding-inline:.55rem;
+  border-radius:8px;background:transparent;color:var(--ink);font-size:.8125rem;
+}
+.is-workspace #make .make-pill:hover,.is-workspace #make .make-source {background:var(--hover)}
+.is-workspace .make-source img {border-radius:4px;object-fit:contain}
+.is-workspace .make-source:has(img) .source-dot {display:none}
+.is-workspace #make :is(.make-model,.make-source) span {
+  overflow:hidden;white-space:nowrap;max-width:min(15rem,37cqi);text-overflow:ellipsis;
+}
+.is-workspace #make .make-source span {max-width:min(10rem,32cqi)}
+.is-workspace #make .make-pill svg {flex-shrink:0}
+.is-workspace #make-send {min-width:4.8rem;font-size:.84rem;border-radius:10px;font-weight:600;justify-content:center}
+.is-workspace #make .make-hand {display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding-inline:.55rem var(--make-inset);flex-wrap:wrap}
+.is-workspace #make .make-hand .link-btn {display:inline-flex;gap:.375rem;align-items:center;color:var(--ink-2);font-size:.78rem}
+.is-workspace #make .make-hand .link-btn:hover {color:var(--ink)}
+.is-workspace #make-price {padding-right:0;margin-inline-start:auto}
+.is-workspace #make :is(.make-note,.flash) {margin:0;line-height:1.45}
+.is-workspace #make .make-setup {margin:0;border-radius:14px}
+.is-workspace #tree .studio-count {font-variant-numeric:tabular-nums}
+@container studio (max-width:49rem){
+  .studio-total {display:none}
+  .studio-toolbar #studio-filter {gap:.675rem}
+  .is-workspace #make .make-kind .seg-item {padding-inline:.5rem}
+  .is-workspace #make .make-keys {flex:1 1 20rem}
+}
+@container studio (max-width:38rem){
+  .studio-toolbar {flex-wrap:wrap;gap:.125rem}
+  .studio-toolbar #studio-filter {flex:1 1 100%;justify-content:space-between;gap:.35rem;height:2.25rem}
+  .studio-toolbar #studio-filter .seg-item {font-size:.78rem}
+  .studio-browse {width:100%}
+  .studio-find {flex:1;min-width:0}
+  .studio-find input {width:100%}
+  .is-workspace .wall-row {--row:clamp(8.75rem,27cqi,11rem)}
+  .is-workspace #make {--studio-pad:.625rem}
+  .is-workspace #make .make-keys {flex:1 1 auto}
+  .is-workspace #make .make-input {min-height:1.8rem}
+}
+@container studiobar (max-width:32rem) {
+  .is-workspace #studio-credits {display:none}
+  #studio-templates span {display:none}
+  .is-workspace #studio-library-open {font-size:0;gap:0}
+  .is-workspace .top-tools {gap:0}
+}
+@media (hover:none){.is-workspace .studio-tile-actions .studio-command {opacity:1;pointer-events:auto}}
+@media (prefers-reduced-motion:reduce){.studio-tile-actions .studio-command {transition:none}}
+
+.is-workspace .studio-add-ref {
+  display:inline-flex;align-items:center;gap:.45rem;margin-bottom:.45rem;
+  font:550 .86rem/1.3 var(--font);color:var(--ink);padding:.65rem .9rem;
+  border:1px dashed var(--line-strong);border-radius:12px;
+}
+.is-workspace .studio-add-ref:hover {background:var(--hover);border-color:var(--ink-3)}
+.is-workspace .wall-older {display:flex;margin:1rem auto}
+.is-workspace #make .make-setup.is-compact-setup:not([hidden]) {
+  display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .75rem;padding:.25rem .3rem;
+  background:none;box-shadow:none;backdrop-filter:none;color:var(--ink-2);
+}
+.is-workspace #make .is-compact-setup .btn {display:flex;align-items:center;gap:.35rem}
+.is-workspace #make .is-compact-setup .link-btn {margin-left:auto}
+.is-workspace .setup-close {justify-self:start}
+@media(max-width:860px) {
+  .is-workspace .is-compact-setup > span {display:none}
+}

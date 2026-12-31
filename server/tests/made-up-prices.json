@@ -1,0 +1,13 @@
+{
+ "about": "A made-up price list for the checks, in the shape of server/kie-prices.json. The numbers are not anybody's prices.",
+ "read": "2026-11-23",
+ "from": "made up",
+ "usdPerCredit": 0.005,
+ "rows": [
+  {"words": "Made-up picture, 1K", "credits": 4, "unit": "image", "model": "nano-banana-2-1", "page": ""},
+  {"words": "Made-up picture, 2K", "credits": 6, "unit": "image", "model": "nano-banana-2-1", "page": ""},
+  {"words": "Made-up older picture", "credits": 4, "unit": "image", "model": "google/nano-banana", "page": ""},
+  {"words": "Made-up film, 480p no video input", "credits": 20, "unit": "second", "model": "bytedance/seedance-2-5", "page": ""},
+  {"words": "Made-up film, 480p with video input", "credits": 12, "unit": "second", "model": "bytedance/seedance-2-5", "page": ""}
+ ]
+}

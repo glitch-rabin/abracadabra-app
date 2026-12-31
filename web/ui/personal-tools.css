@@ -1,0 +1,38 @@
+.tool-row, .tool-form, .tool-review, .tool-field, .tool-out { min-width: 0; }
+.tool-row { grid-template-columns: minmax(0,1fr); }
+.tool-meta { text-align: start; }
+.tool-title-line > svg { margin-inline-start: auto; color: var(--ink-2); }
+.tool-title-line b, .tool-desc, .tool-access, .tool-grant, .tool-review strong { overflow-wrap: anywhere; }
+.tool-field > span { font-size: .76rem; color: var(--ink-2); }
+.tool-actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.tool-actions .link-btn { min-height: 1.85rem; font-size: .775rem; }
+.tool-review { display: grid; grid-template-columns: minmax(0,1fr); gap: .6rem; }
+.tool-review > strong, .tool-access b { font-size: .81rem; font-weight: 580; }
+.tool-access { display: grid; gap: .3rem; padding: .45rem 0; border-block-start: 1px solid color-mix(in srgb,var(--ink) 11%, transparent); }
+.tool-review pre {
+  margin: 0;
+  max-height: min(32vh, 21rem);
+  padding: .75rem;
+  border-radius: 9px;
+  background: color-mix(in srgb,var(--surface) 86%,transparent);
+  border: 1px solid color-mix(in srgb,var(--ink) 9%,transparent);
+  font: .76rem/1.55 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  tab-size: 2;
+}
+.tool-grant { display: flex; align-items: flex-start; gap: .45rem; color: var(--ink); font-size: .8rem; }
+.tool-grant input { width: 1rem; height: 1rem; margin: .08rem 0 0; flex: none; accent-color: var(--you); }
+.tool-revisions { min-width: 0; max-width: 100%; font: inherit; color: var(--ink); background-color: var(--surface); border-radius: 8px; }
+
+.field.tool-intro { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; justify-content:space-between; }
+.field.tool-intro > .help { flex:1 1 15rem; margin:0; }
+.tool-intro > .tool-build-box { flex:1 0 100%; }
+.tool-intro > button { flex-shrink:0; }
+#tool-list { margin-block-start:.6rem; }
+#tool-list .tool-form .help { margin:0; line-height:1.45; }
+#tool-list .tool-review { gap:.65rem; padding-top:.75rem; border-top:1px solid color-mix(in srgb,var(--ink) 10%, transparent); }
+#tool-list .tool-grant { padding-block:.15rem; }

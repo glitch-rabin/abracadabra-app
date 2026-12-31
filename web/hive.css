@@ -1,0 +1,1690 @@
+@import "/ui/review-sheet.css";
+@import "/ui/personal-tools.css";
+/* Native Liquid Glass Wallpapers, Composer Swarm Control, Live Run Strip,
+   Swarm Right-Hand Panel, Obsidian Vault Mounts, and Studio assets.
+   Zero extra top-bar buttons, zero empty-chat forms, zero Socials/Feeds edits. */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ------------------------------------------------------------------ photographic wallpaper canvas */
+
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 240ms var(--ease-out-expo);
+}
+
+.wallpaper-layer,
+.wallpaper-scrim {
+  position: absolute;
+}
+
+.wallpaper-layer {
+  inset: -28px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.035);
+  filter: blur(var(--wp-blur, 0px));
+  transition: filter 160ms var(--ease-out-expo);
+  will-change: filter;
+}
+
+.wallpaper-scrim {
+  inset: 0;
+  background: rgb(8 9 13 / var(--wp-dim, 0.16));
+  transition: background-color 160ms ease;
+}
+
+:root[data-theme="light"] .wallpaper-scrim {
+  background: rgb(248 248 251 / var(--wp-dim, 0.16));
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) .wallpaper {
+  opacity: 1;
+}
+
+:root[data-wallpaper="dawn"] .wallpaper-layer {
+  background-image: url("/wallpapers/dawn.webp");
+}
+:root[data-wallpaper="dusk"] .wallpaper-layer {
+  background-image: url("/wallpapers/dusk.webp");
+}
+:root[data-wallpaper="night"] .wallpaper-layer {
+  background-image: url("/wallpapers/night.webp");
+}
+:root[data-wallpaper="aurora"] .wallpaper-layer {
+  background-image: url("/wallpapers/aurora.webp");
+}
+:root[data-wallpaper="kyoto"] .wallpaper-layer {
+  background-image: url("/wallpapers/kyoto.webp");
+}
+:root[data-wallpaper="cobalt"] .wallpaper-layer {
+  background-image: url("/wallpapers/cobalt.webp");
+}
+:root[data-wallpaper="sand"] .wallpaper-layer {
+  background-image: url("/wallpapers/sand.webp");
+}
+:root[data-wallpaper="sky"][data-sky-phase="dawn"] .wallpaper-layer {
+  background-image: url("/wallpapers/dawn.webp");
+}
+:root[data-wallpaper="sky"][data-sky-phase="day"] .wallpaper-layer {
+  background-image: url("/wallpapers/kyoto.webp");
+}
+:root[data-theme="light"][data-wallpaper="sky"][data-sky-phase="day"] .wallpaper-layer {
+  background-image: url("/wallpapers/sand.webp");
+}
+:root[data-wallpaper="sky"][data-sky-phase="night"] .wallpaper-layer {
+  background-image: url("/wallpapers/night.webp");
+}
+/* Cobalt and Dusk stay pickable, drawn at 45% saturation: no blue field under the yellow. */
+:root[data-wallpaper="cobalt"] .wallpaper-layer,
+:root[data-wallpaper="dusk"] .wallpaper-layer {
+  filter: saturate(0.45) blur(var(--wp-blur, 0px));
+}
+
+/* ------------------------------------------------------------------ Liquid Glass material elevation */
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) body {
+  background: transparent;
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) .stage.is-empty .top::before {
+  background: none;
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) .side,
+:root[data-wallpaper]:not([data-wallpaper="none"]) .panel {
+  background: rgb(18 19 24 / calc(62% - var(--thin) * 7%));
+  -webkit-backdrop-filter: blur(calc(28px + var(--thin) * 8px)) saturate(175%);
+  backdrop-filter: blur(calc(28px + var(--thin) * 8px)) saturate(175%);
+  box-shadow: var(--glass-shine), var(--glass-drop);
+}
+
+:root[data-theme="light"][data-wallpaper]:not([data-wallpaper="none"]) .side,
+:root[data-theme="light"][data-wallpaper]:not([data-wallpaper="none"]) .panel {
+  background: rgb(252 252 254 / calc(68% - var(--thin) * 8%));
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) .stage,
+:root[data-wallpaper]:not([data-wallpaper="none"]) .studio,
+:root[data-wallpaper]:not([data-wallpaper="none"]) .socials {
+  background: rgb(12 13 18 / calc(42% - var(--thin) * 7%));
+  border-radius: var(--panel-r);
+  -webkit-backdrop-filter: blur(calc(6px + var(--thin) * 3px)) saturate(135%);
+  backdrop-filter: blur(calc(6px + var(--thin) * 3px)) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.08),
+    var(--glass-drop);
+}
+
+:root[data-theme="light"][data-wallpaper]:not([data-wallpaper="none"]) .stage,
+:root[data-theme="light"][data-wallpaper]:not([data-wallpaper="none"]) .studio,
+:root[data-theme="light"][data-wallpaper]:not([data-wallpaper="none"]) .socials {
+  background: rgb(250 250 253 / calc(52% - var(--thin) * 8%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.06),
+    var(--glass-drop);
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) .take {
+  background: rgb(18 19 24 / 0.74);
+  border-radius: 14px;
+  padding: 0.9rem 1.05rem;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: var(--glass-shine), var(--tile-drop);
+}
+
+:root[data-theme="light"][data-wallpaper]:not([data-wallpaper="none"]) .take {
+  background: rgb(255 255 255 / 0.8);
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) .you > .prose {
+  background: rgb(28 24 24 / 0.74);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--glass-shine);
+}
+
+:root[data-theme="light"][data-wallpaper]:not([data-wallpaper="none"]) .you > .prose {
+  background: rgb(255 255 255 / 0.72);
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) .radiance .surface {
+  background: rgb(22 23 28 / 0.76);
+  -webkit-backdrop-filter: blur(30px) saturate(175%);
+  backdrop-filter: blur(30px) saturate(175%);
+}
+
+:root[data-theme="light"][data-wallpaper]:not([data-wallpaper="none"]) .radiance .surface {
+  background: rgb(255 255 255 / 0.84);
+}
+
+.swarm-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--you);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--you) 25%, transparent);
+  flex: none;
+}
+
+/* ------------------------------------------------------------------ 1-line live status strip */
+/* Hidden on empty/idle chats. Appears ONLY when workers are running/completed or decisions exist. */
+
+.hive-bar {
+  grid-row: 2;
+  grid-column: 1;
+  z-index: 5;
+  justify-self: center;
+  align-self: center;
+  width: min(var(--measure), calc(100% - 2.5rem));
+  margin: 0.25rem auto 0.125rem;
+  flex: none;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--over) 92%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+  box-shadow: var(--glass-shine), var(--tile-drop);
+  overflow: hidden;
+  transition: transform 150ms var(--ease-out-expo), background-color 150ms ease;
+}
+
+:root[data-wallpaper]:not([data-wallpaper="none"]) .hive-bar {
+  background: rgb(20 21 26 / 0.76);
+}
+
+:root[data-theme="light"][data-wallpaper]:not([data-wallpaper="none"]) .hive-bar {
+  background: rgb(255 255 255 / 0.82);
+}
+
+.stage.has-hive:not(.is-empty) .thread {
+  padding-top: 6.5rem;
+  scroll-padding-top: 6.5rem;
+}
+
+.hive-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.75rem 0.375rem 0.875rem;
+  text-align: left;
+  transition: background-color 140ms ease;
+}
+
+.hive-head:hover {
+  background: var(--hover);
+}
+
+.hive-head:active {
+  transform: scale(0.995);
+}
+
+.hive-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--ink);
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.hive-summary {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-2);
+  font-size: 0.78125rem;
+}
+
+.hive-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-3);
+  flex: none;
+}
+
+.hive-head:hover .hive-action {
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ Swarm right-hand panel */
+/* Matches abracadabra's native Brief / Details / Memory panel grammar (.field + .ctx + .ctx-row). */
+
+.swarm-lead-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 12px;
+  background: var(--hover);
+}
+
+.swarm-lead-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+  min-width: 0;
+}
+
+.swarm-lead-text {
+  display: grid;
+  min-width: 0;
+}
+
+.swarm-lead-text b {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.swarm-lead-text small {
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.swarm-worker-row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.swarm-worker-row.is-off {
+  opacity: 0.64;
+}
+
+.swarm-worker-meta {
+  display: grid;
+  min-width: 0;
+}
+
+.swarm-worker-meta b {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.swarm-worker-meta small {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.swarm-worker-meta small.is-low {
+  color: var(--live);
+}
+
+/* Multi-dot stepper (- 2 +) — compact, tactile, tabular numerals. */
+.dot-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.125rem;
+  border-radius: 999px;
+  background: var(--hover);
+  flex: none;
+}
+
+.dot-step {
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: transform 130ms var(--ease-out-expo), background-color 140ms ease, color 140ms ease;
+}
+
+.dot-step:hover:not(:disabled) {
+  background: var(--selected);
+  color: var(--ink);
+}
+
+.dot-step:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.dot-step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.dot-count {
+  min-width: 1.25rem;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot-count.is-zero {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+/* Per-worker Model + Effort tuning row (shown cleanly beneath active workers). */
+.swarm-tune {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.375rem;
+  margin-top: 0.125rem;
+}
+
+.swarm-select {
+  flex: 1;
+  min-width: 0;
+  height: 1.6875rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--hover);
+  color: var(--ink-2);
+  font: 500 0.72rem/1 var(--font);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.swarm-select:hover,
+.swarm-select:focus {
+  background: var(--selected);
+  color: var(--ink);
+  outline: none;
+}
+
+.swarm-select.is-effort {
+  flex: 0 0 auto;
+  max-width: 5.5rem;
+}
+
+/* Saved Swarm Combos bar inside the Swarm right panel. */
+.swarm-combos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.swarm-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.75rem;
+  padding: 0 0.625rem;
+  border-radius: 999px;
+  background: var(--hover);
+  color: var(--ink-2);
+  font: 500 0.75rem/1 var(--font);
+  transition: transform 140ms var(--ease-out-expo), background-color 140ms ease, color 140ms ease;
+}
+
+.swarm-combo:hover {
+  background: var(--selected);
+  color: var(--ink);
+}
+
+.swarm-combo:active {
+  transform: scale(0.97);
+}
+
+.swarm-combo.is-active {
+  background: color-mix(in srgb, var(--glass-2) 82%, var(--you) 18%);
+  color: var(--ink);
+  box-shadow: var(--glass-shine);
+}
+
+.swarm-combo-del {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  margin-right: -0.25rem;
+  border-radius: 50%;
+  color: var(--ink-3);
+}
+
+.swarm-combo-del:hover {
+  background: var(--selected);
+  color: var(--ink);
+}
+
+.swarm-foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.swarm-run-row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.swarm-run-top {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.swarm-run-top b {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.swarm-run-state {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.swarm-run-state.is-running {
+  color: var(--live);
+  font-weight: 500;
+}
+
+.swarm-run-state.is-done {
+  color: var(--online);
+}
+
+.swarm-run-body {
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  word-break: break-word;
+}
+
+.swarm-note-add {
+  display: flex;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.swarm-note-add .inline-input {
+  border: 0;
+  height: 1.875rem;
+  font-size: 0.78125rem;
+}
+
+/* ------------------------------------------------------------------ Delegated worker stream cards */
+
+.take.is-delegation {
+  margin-left: 1rem;
+}
+
+.delegation-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  background: var(--hover);
+  color: var(--ink-2);
+}
+
+.delegation-task {
+  margin: 0.15rem 0 0.5rem;
+  font-size: 0.78125rem;
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------------------------------ Sidebar Wallpaper row */
+
+.look-open {
+  margin-top: 0;
+  padding-top: 0.3rem;
+  border-top: 0;
+}
+
+/* ------------------------------------------------------------------ Look & Glass panel */
+
+.wp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.wp-swatch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 4.75rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+  background: var(--hover);
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 0.5px var(--line);
+  transition: transform 150ms var(--ease-out-expo), box-shadow 180ms ease;
+}
+
+.wp-swatch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.58) 0%, rgb(0 0 0 / 0.1) 52%, transparent 100%);
+  pointer-events: none;
+}
+
+.wp-swatch.is-none::after,
+.wp-swatch.is-sand::after {
+  background: linear-gradient(to top, rgb(255 255 255 / 0.52) 0%, transparent 55%);
+}
+
+:root[data-theme="dark"] .wp-swatch.is-none::after {
+  background: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wp-swatch.is-none::after {
+    background: none;
+  }
+}
+
+.wp-swatch:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 0.5px var(--line-strong), 0 8px 18px -10px rgb(0 0 0 / 0.5);
+}
+
+.wp-swatch:active {
+  transform: scale(0.97);
+}
+
+.wp-swatch[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    0 10px 22px -12px rgb(0 0 0 / 0.55);
+}
+
+.wp-swatch span:not(.wp-check) {
+  position: relative;
+  z-index: 1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.55);
+}
+
+.wp-swatch.is-none span:not(.wp-check) {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.wp-swatch.is-sand span:not(.wp-check) {
+  color: #261f18;
+  text-shadow: none;
+}
+
+.wp-swatch .wp-check {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 2;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #18181c;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.wp-swatch.is-sky {
+  background-image: url("/wallpapers/night.webp");
+}
+:root[data-theme="light"] .wp-swatch.is-sky {
+  background-image: url("/wallpapers/dawn.webp");
+}
+.wp-swatch.is-dawn {
+  background-image: url("/wallpapers/dawn.webp");
+}
+.wp-swatch.is-dusk {
+  background-image: url("/wallpapers/dusk.webp");
+  filter: saturate(0.45);
+}
+.wp-swatch.is-night {
+  background-image: url("/wallpapers/night.webp");
+}
+.wp-swatch.is-aurora {
+  background-image: url("/wallpapers/aurora.webp");
+}
+.wp-swatch.is-kyoto {
+  background-image: url("/wallpapers/kyoto.webp");
+}
+.wp-swatch.is-cobalt {
+  background-image: url("/wallpapers/cobalt.webp");
+  filter: saturate(0.45);
+}
+.wp-swatch.is-sand {
+  background-image: url("/wallpapers/sand.webp");
+}
+.wp-swatch.is-custom {
+  background-size: cover;
+  background-position: center;
+}
+
+.wp-sliders {
+  display: grid;
+  gap: 0.875rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: var(--hover);
+}
+
+.wp-range {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.wp-range-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 0.78125rem;
+}
+
+.wp-range-head span {
+  color: var(--ink-2);
+}
+
+.wp-range-head b {
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-range input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+  outline: none;
+  cursor: pointer;
+}
+
+.wp-range input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35), 0 0 0 0.5px rgb(0 0 0 / 0.14);
+  transition: transform 140ms var(--ease-out-expo);
+}
+
+.wp-range input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.wp-range input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.04);
+}
+
+/* ------------------------------------------------------------------ Memory vault mounts */
+
+.mem-mount-row {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.mem-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  background: var(--selected);
+  color: var(--ink-2);
+}
+
+.mem-unmount {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  padding: 0.18rem 0.45rem;
+  border-radius: 999px;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.mem-unmount:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+.mem-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+}
+
+/* ------------------------------------------------------------------ Studio assets */
+
+.studio-side-lib {
+  margin: 0.65rem 0.25rem 0;
+  width: calc(100% - 0.5rem);
+  justify-content: center;
+}
+
+#studio-library-open[aria-expanded="true"] {
+  background: var(--selected);
+}
+
+.asset-browser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.asset-browser .inline-input {
+  min-width: 0;
+}
+
+.asset-browser :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+@media (max-width: 45rem) {
+  .panel:has(.asset-browser) {
+    background: var(--window);
+  }
+}
+
+.asset-browser .cloud-head {
+  align-items: center;
+}
+
+.asset-browser .inline-input,
+.asset-browser .asset-source {
+  height: 2rem;
+  font: 400 0.8125rem/1.3 var(--font);
+}
+
+.asset-source {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--hover);
+  padding: 0 0.5rem;
+  cursor: pointer;
+}
+
+.asset-browser .help {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.asset-results,
+.asset-info {
+  min-width: 0;
+  display: grid;
+  gap: 0.1875rem;
+}
+
+.asset-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.625rem;
+  text-align: left;
+  padding: 0.375rem;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+}
+
+.asset-row:hover,
+.asset-row:focus-visible {
+  background: var(--hover);
+}
+
+.asset-thumb {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: cover;
+  border-radius: 7px;
+  color: var(--ink-2);
+  background: var(--hover);
+}
+
+.asset-info > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asset-info small,
+.asset-row > svg {
+  color: var(--ink-2);
+}
+
+.cloud-media-wrap audio {
+  width: 100%;
+}
+
+/* In a narrow toolbar, let shorter filter labels give space back to the project name. */
+@container studiobar (max-width: 45.5rem) {
+  .studio-bar #studio-filter {
+    grid-auto-columns: max-content;
+  }
+}
+
+.cloud-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.cloud-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 0.65rem;
+}
+
+.cloud-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--hover);
+  box-shadow: var(--glass-shine), var(--tile-drop);
+  transition: transform 180ms var(--ease-out-expo), background-color 150ms ease;
+}
+
+.cloud-card:hover {
+  background: var(--selected);
+}
+
+.cloud-media-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--code);
+}
+
+.cloud-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+.cloud-card:hover .cloud-media {
+  transform: scale(1.03);
+}
+
+.cloud-body {
+  padding: 0.5rem 0.55rem 0.55rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.cloud-meta {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cloud-prompt {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.38;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cloud-card .btn {
+  height: 1.75rem;
+  justify-content: center;
+  font-size: 0.75rem;
+  transition: transform 140ms var(--ease-out-expo), background-color 150ms ease;
+}
+
+.cloud-card .btn:active {
+  transform: scale(0.97);
+}
+
+.cloud-skeleton {
+  height: 9.5rem;
+  border-radius: 12px;
+  background: linear-gradient(110deg, var(--hover) 25%, var(--selected) 50%, var(--hover) 75%);
+  background-size: 220% 100%;
+  animation: cloud-shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes cloud-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* ------------------------------------------------------------------ Custom Project Icon & Notes */
+
+.proj-badge {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 4.5px;
+  flex: none;
+  object-fit: cover;
+  overflow: hidden;
+  vertical-align: -0.15em;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.16);
+}
+
+.proj-badge.is-cover {
+  background: var(--hover);
+}
+
+.proj-badge:not(img)::after {
+  content: attr(data-letter);
+  font: 700 0.62rem/1 var(--font);
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.crumb-project .proj-badge {
+  margin-right: 0.35rem;
+}
+
+.proj-extras {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.proj-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.proj-icon-preview {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--hover);
+  color: var(--ink-2);
+  font: 700 0.95rem/1 var(--font);
+  overflow: hidden;
+  flex: none;
+  box-shadow: var(--glass-shine);
+}
+
+.proj-icon-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.proj-icon-preview.is-color {
+  color: #fff;
+}
+
+.proj-colors {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.proj-color-dot {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  transition: transform 140ms var(--ease-out-expo), box-shadow 150ms ease;
+}
+
+.proj-color-dot:hover {
+  transform: scale(1.12);
+}
+
+.proj-color-dot:active {
+  transform: scale(0.95);
+}
+
+.proj-color-dot[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink);
+}
+
+.note-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.note-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  cursor: pointer;
+}
+
+.note-row-main {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  text-align: left;
+}
+
+.note-row-main b {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-row-main small {
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-editor {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border-radius: 12px;
+  background: var(--hover);
+}
+
+.note-editor .inline-input,
+.note-editor .area {
+  border: 0;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+
+.note-editor .area {
+  min-height: 7.5rem;
+}
+
+/* ------------------------------------------------------------------ Personal Self-Built Tools panel */
+
+.tool-build-box {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border-radius: 12px;
+  background: var(--hover);
+}
+
+.tool-build-box .area {
+  border: 0;
+  min-height: 4.75rem;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+
+.tool-row {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: var(--hover);
+  transition: background-color 150ms ease;
+}
+
+.tool-row:hover {
+  background: var(--selected);
+}
+
+.tool-row.is-open {
+  background: var(--selected);
+  box-shadow: var(--glass-shine);
+}
+
+.tool-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+}
+
+.tool-meta {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.tool-title-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.tool-title-line b {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tool-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.675rem;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  color: var(--ink-2);
+}
+
+.tool-desc {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.tool-form {
+  display: grid;
+  gap: 0.55rem;
+  padding-top: 0.35rem;
+}
+
+.tool-field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.tool-field label {
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.tool-field input,
+.tool-field textarea,
+.tool-field select {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  padding: 0.45rem 0.6rem;
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  color: var(--ink);
+  font: 400 0.8rem/1.45 var(--font);
+  outline: none;
+}
+
+.tool-field textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+.tool-field input:focus,
+.tool-field textarea:focus,
+.tool-field select:focus {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.tool-out {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+
+.tool-out pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: 400 0.76rem/1.5 var(--mono);
+  color: var(--ink);
+  max-height: 15rem;
+  overflow: auto;
+}
+
+.tool-list {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ------------------------------------------------------------------ Wave 2: Project Icon Dock */
+
+.proj-dock {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.625rem 0.45rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.proj-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.dock-tile {
+  position: relative;
+  width: 1.8125rem;
+  height: 1.8125rem;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--hover);
+  color: var(--ink-2);
+  font: 700 0.72rem/1 var(--font);
+  overflow: hidden;
+  transition: transform 140ms var(--ease-out-expo), background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.dock-tile:hover {
+  background: var(--selected);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.dock-tile:active {
+  transform: scale(0.94);
+}
+
+.dock-tile.is-active {
+  box-shadow: 0 0 0 1.75px var(--ink), var(--tile-drop);
+  color: var(--ink);
+}
+
+.dock-tile.is-color {
+  color: #fff;
+}
+
+.dock-tile.is-chief {
+  background: color-mix(in srgb, var(--hover) 72%, var(--you) 28%);
+  color: var(--ink);
+}
+
+.dock-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dock-tile.is-thumb {
+  background: var(--hover);
+}
+
+/* ------------------------------------------------------------------ Wave 2: Next-Action Pills */
+
+.next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  opacity: 0.58;
+  transition: opacity 160ms var(--ease-out-expo);
+}
+
+.take:hover .next-actions,
+.take:focus-within .next-actions {
+  opacity: 1;
+}
+
+.next-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.6875rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+  font: 500 0.73rem/1 var(--font);
+  white-space: nowrap;
+  transition: transform 140ms var(--ease-out-expo), background-color 140ms ease, color 140ms ease;
+}
+
+.next-pill:hover:not(:disabled) {
+  background: var(--selected);
+  color: var(--ink);
+}
+
+.next-pill:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.next-pill:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.chief-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--hover) 70%, var(--you) 30%);
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ Wave 2: Phone QR Bridge panel */
+
+.phone-qr-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: 0.875rem;
+  border-radius: 14px;
+  background: var(--hover);
+}
+
+.phone-qr-box {
+  width: 11.5rem;
+  height: 11.5rem;
+  padding: 0.5rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.45);
+}
+
+.phone-qr-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.phone-meta {
+  font-size: 0.74rem;
+  color: var(--ink-2);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.phone-url {
+  max-width: 100%;
+  font: 400 0.71rem/1.35 var(--mono);
+  color: var(--ink-3);
+  word-break: break-all;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ Wave 2: Studio Video Editor */
+
+.vid-clip {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 12px;
+  background: var(--hover);
+}
+
+.vid-clip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.vid-clip-head b {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.vid-clip-head small {
+  font-size: 0.71rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.vid-clip-times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.vid-clip-times label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
+.vid-clip-times input {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  color: var(--ink);
+  font: 500 0.76rem/1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.vid-aspects {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.vid-aspect {
+  height: 1.8rem;
+  border-radius: 9px;
+  background: var(--hover);
+  color: var(--ink-2);
+  font: 500 0.74rem/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  transition: transform 130ms var(--ease-out-expo), background-color 140ms ease, color 140ms ease;
+}
+
+.vid-aspect[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--glass-2) 82%, var(--you) 18%);
+  color: var(--ink);
+  box-shadow: var(--glass-shine);
+}
+
+.vid-aspect:active {
+  transform: scale(0.96);
+}
+
+.vid-cap-row {
+  display: grid;
+  grid-template-columns: 3.4rem 3.4rem minmax(0, 1fr) auto;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.vid-cap-row input {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.35rem 0.45rem;
+  background: var(--hover);
+  color: var(--ink);
+  font: 400 0.75rem/1.3 var(--font);
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------------ Wave 2: Get Started Checklist */
+
+.guide-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--hover);
+  overflow: hidden;
+  margin-top: 0.4rem;
+}
+
+.guide-bar > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--you);
+  transform-origin: left;
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+.guide-item {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.guide-check {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--hover);
+  color: var(--ink-3);
+  flex: none;
+}
+
+.guide-check.is-done {
+  background: color-mix(in srgb, var(--online) 22%, transparent);
+  color: var(--online);
+}
+
+.guide-item.is-done b {
+  opacity: 0.62;
+  text-decoration: line-through;
+}
+
+/* ------------------------------------------------------------------ Mobile Safari touch ergonomics */
+
+@media (max-width: 45rem) {
+  #input {
+    font-size: 16px;
+  }
+
+  .desk {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper,
+  .wallpaper-layer,
+  .swarm-pill,
+  .hive-bar,
+  .wp-swatch,
+  .cloud-card,
+  .cloud-media,
+  .voice-btn,
+  .proj-color-dot,
+  .dock-tile,
+  .next-pill,
+  .vid-aspect,
+  .guide-bar > i {
+    transition: none;
+  }
+
+  .cloud-skeleton,
+  .voice-btn.is-recording {
+    animation: none;
+  }
+}
+
+/* Auto on a light Mac gets the same light photo tints as an explicit light theme. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .wallpaper-scrim {
+    background: rgb(248 248 251 / var(--wp-dim, 0.16));
+  }
+  :root:not([data-theme="dark"])[data-wallpaper="sky"][data-sky-phase="day"] .wallpaper-layer {
+    background-image: url("/wallpapers/sand.webp");
+  }
+  :root:not([data-theme="dark"])[data-wallpaper]:not([data-wallpaper="none"]) .side,
+  :root:not([data-theme="dark"])[data-wallpaper]:not([data-wallpaper="none"]) .panel {
+    background: rgb(252 252 254 / calc(68% - var(--thin) * 8%));
+  }
+  :root:not([data-theme="dark"])[data-wallpaper]:not([data-wallpaper="none"]) .stage,
+  :root:not([data-theme="dark"])[data-wallpaper]:not([data-wallpaper="none"]) .studio,
+  :root:not([data-theme="dark"])[data-wallpaper]:not([data-wallpaper="none"]) .socials {
+    background: rgb(250 250 253 / calc(52% - var(--thin) * 8%));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.85),
+      inset 0 0 0 0.5px rgb(0 0 0 / 0.06),
+      var(--glass-drop);
+  }
+  :root:not([data-theme="dark"])[data-wallpaper]:not([data-wallpaper="none"]) .take {
+    background: rgb(255 255 255 / 0.8);
+  }
+  :root:not([data-theme="dark"])[data-wallpaper]:not([data-wallpaper="none"]) .you > .prose {
+    background: rgb(255 255 255 / 0.72);
+  }
+  :root:not([data-theme="dark"])[data-wallpaper]:not([data-wallpaper="none"]) .radiance .surface {
+    background: rgb(255 255 255 / 0.84);
+  }
+  :root:not([data-theme="dark"])[data-wallpaper]:not([data-wallpaper="none"]) .hive-bar {
+    background: rgb(255 255 255 / 0.82);
+  }
+  :root:not([data-theme="dark"]) .wp-swatch.is-sky {
+    background-image: url("/wallpapers/dawn.webp");
+  }
+}
