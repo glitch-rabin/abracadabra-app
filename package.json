@@ -1,7 +1,7 @@
 {
   "name": "sayabracadabra",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "abracadabra: one desk on your Mac for the AI agents you already pay for, each on its own sign-in.",
   "type": "module",
   "license": "MIT",

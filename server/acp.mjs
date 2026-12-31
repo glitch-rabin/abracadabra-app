@@ -3,6 +3,9 @@
 // process. We talk JSON-RPC 2.0 with it, one JSON message per line, over its
 // stdin and stdout. Spec: https://agentclientprotocol.com
 import { spawn } from "node:child_process";
+import fs from "node:fs";
+
+const VERSION = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 
 export class AcpError extends Error {
   constructor(error = {}) {
@@ -52,7 +55,7 @@ export class AcpAgent {
         {
           protocolVersion: 1,
           clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false },
-          clientInfo: { name: "abracadabra", title: "abracadabra", version: "0.1.0" }, // what an agent program is told it is talking to
+          clientInfo: { name: "abracadabra", title: "abracadabra", version: VERSION }, // what an agent program is told it is talking to
         },
         60_000,
       );
