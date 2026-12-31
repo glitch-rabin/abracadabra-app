@@ -14,6 +14,9 @@ const ASPECTS = {
   "16:9": { w: 1920, h: 1080 },
 };
 
+// Homebrew's plain ffmpeg cannot draw captions since 2026. Its ffmpeg-full can, but Homebrew leaves it out of the PATH.
+const FULL_DIRS = ["/opt/homebrew/opt/ffmpeg-full/bin", "/usr/local/opt/ffmpeg-full/bin"];
+
 function failure(status, message) {
   return Object.assign(new Error(message), { status });
 }
@@ -65,20 +68,26 @@ function buildAssFile(captions, width, height) {
 }
 
 export class VideoEditor {
-  constructor({ store, studio, claim, emit, agentPath }) {
+  constructor({ store, studio, claim, emit, agentPath, fullDirs = FULL_DIRS }) {
     this.store = store;
     this.studio = studio;
     this.claim = claim;
     this.emit = emit;
     this.agentPath = agentPath;
+    this.fullDirs = fullDirs;
     this.probeCache = new Map(); // file -> { stamp, info }
   }
 
   #env() {
-    return {
-      ...childEnv(),
-      ...(this.agentPath ? { PATH: this.agentPath() } : {}),
-    };
+    const env = { ...childEnv(), ...(this.agentPath ? { PATH: this.agentPath() } : {}) };
+    return { ...env, PATH: [...this.fullDirs.filter((dir) => fs.existsSync(path.join(dir, "ffmpeg"))), env.PATH].join(":") };
+  }
+
+  /** Whether this Mac's ffmpeg can draw captions. When it does not say, the answer is yes. */
+  #drawsCaptions() {
+    return new Promise((resolve) => {
+      execFile("ffmpeg", ["-hide_banner", "-filters"], { env: this.#env(), timeout: 8000, maxBuffer: 4_000_000 }, (err, stdout) => resolve(Boolean(err) || /^\s*\S+\s+ass\s/m.test(stdout)));
+    });
   }
 
   /** Probe one video or audio file with ffprobe (cached by mtime+size). */
@@ -361,6 +370,11 @@ export class VideoEditor {
           resolve();
         });
       });
+    } catch (err) {
+      if (assFile && err.status === 500 && !(await this.#drawsCaptions())) {
+        throw failure(500, "The ffmpeg on this Mac can't draw captions. In Terminal, run: brew install ffmpeg-full. Or take the captions off.");
+      }
+      throw err;
     } finally {
       if (assFile) {
         try {
