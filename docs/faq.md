@@ -64,13 +64,13 @@ No. It is built for the Mac: sign-in opens the Mac's Terminal, keys live in the 
 
 ## How is it different from T3 Code or OpenCode?
 
-It was built for its maker's own work, not as an answer to either of them.
+abracadabra is how its maker works, so this is not a contest. A lot of it overlaps.
 
-- **OpenCode** is a coding agent itself, for the terminal and the desktop.
-- **T3 Code** is a desk for coding agents, with apps for Mac, Windows, Linux and your phone.
-- **abracadabra** is a Mac app for asking several agents at once, giving them one shared memory, and doing work that is not code, like pictures, posts and reports.
+- **OpenCode** is an open-source coding agent for the terminal, the desktop and your phone. It works with a long list of model providers.
+- **T3 Code** puts the agents you already have in one place, on Mac, Windows, Linux, your phone and the web. It can start without a project, so you can use it for marketing or any other task too.
+- **abracadabra** only runs on a Mac. Your agents share one memory per project, and pictures, posts and reports sit next to the chats.
 
-If code is all you do, look at T3 Code too. You can use them next to each other.
+You can mix them. T3 Code and abracadabra both work with the agents on your Mac and can open the same project folder. OpenCode is built into T3 Code, and it can join abracadabra with a [short entry in the settings file](config.md#add-an-agent). That one has not been tried here yet.
 
 ## Do I need the Mac window?
 

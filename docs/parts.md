@@ -14,7 +14,7 @@ abracadabra starts small. Chats work from the first minute. Everything else is a
 
 | Part | What it does | What it needs |
 | --- | --- | --- |
-| **Studio** | Make pictures, video and sound with your agents. | A Kie.ai key or a Higgsfield account. You pay with your credits there. |
+| **Studio** | Make pictures, video and sound with your agents. | An account with Higgsfield, Kie.ai, FLORA, Magnific, fal, Runway or another service your agent has a connector for. You pay with your credits there. |
 | **Socials** | Read your feeds, draft posts, and send them when you say so. | Drafts need nothing. Posting needs a key for the posting service. Reading feeds needs a token from X, or a ScrapeCreators key for the other networks. |
 | **Analytics** | Reports from your own numbers: visitors, search and ads. Its tab is called Growth. | One of: Google Analytics, Search Console, Meta Ads or Promptwatch. |
 | **Team inbox** | Mail and requests arrive as tasks in a project. | An AgentMail key. It was built for one team and will probably not fit yours as it is. |
