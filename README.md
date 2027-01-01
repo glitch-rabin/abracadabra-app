@@ -1,27 +1,44 @@
 <p align="center">
   <picture>
     <source srcset=".github/readme/banner-still.webp" media="(prefers-reduced-motion: reduce)">
-    <img src=".github/readme/banner.webp" width="100%" alt="abracadabra. Every AI you already pay for. On one desk.">
+    <img src=".github/readme/banner.webp" width="100%" alt="abracadabra, struck letter by letter out of blue paint">
   </picture>
 </p>
 
+<h3 align="center">Every AI you already pay for. On one desk.</h3>
+
 <p align="center">
-  <a href="#install"><strong>Install</strong></a> ·
+  <a href="https://github.com/glitch-rabin/abracadabra-app/releases/latest/download/abracadabra.dmg"><strong>Download for Mac</strong></a> ·
+  <a href="https://abracadabra.codes/?utm_source=github&utm_medium=referral&utm_campaign=abracadabra&utm_content=readme">Website</a> ·
   <a href="docs/README.md">Docs</a> ·
   <a href="docs/faq.md">Questions</a> ·
   <a href="SECURITY.md">Security</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
-Claude, Codex, Grok, Gemini, Hermes and a local model answer side by side in one window on your Mac. Each one runs as its own program, on the sign-in you already have.
+<p align="center">
+  English · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a>
+</p>
 
-abracadabra is free and open source. It has no account and no server of its own, and it never asks for a password.
+You pay for a bunch of AI tools. One does the work, and the rest wait until you copy something over.
+
+abracadabra puts Claude, Codex, Grok, Gemini, Hermes and your local models on the same job, in one window on your Mac. They share one memory, check each other and pass the work on. Each one runs as its own program, on the sign-in you already have.
+
+It is free and open source. It has no account and no server of its own, and it never asks for a password.
 
 ## Ask once. Keep the best answer.
 
-<img src=".github/readme/compare.webp" width="100%" alt="One question, with the answers of Claude, Codex and Grok next to each other">
+<img src=".github/readme/compare.webp" width="100%" alt="Sign-ups doubled, revenue didn't: the answers of Claude, Codex and Grok next to each other">
 
 **Compare** puts one question to several agents and lays the answers next to each other. Pick one, or combine them.
+
+## Each one brings its own tools.
+
+<img src=".github/readme/tools.webp" width="100%" alt="Six agents, each under the tools it has: Notion, GitHub, Figma, HubSpot, Slack and more">
+
+Codex has your GitHub, Claude has your Notion. Put them on one desk and it all comes along, skills too.
+
+What one has, they can all use: one switch shares a connector between your agents. Every project keeps its own files and tools.
 
 ## Bring the chat you're already in.
 
@@ -36,6 +53,17 @@ Then tell them to argue. An agent that writes `@Codex` in its answer starts Code
 <img src=".github/readme/swarm.webp" width="100%" alt="Claude splits a launch into four tasks and hands them to Codex, Grok and Antigravity">
 
 **Swarm** lets one agent lead. The others take a part each, and you watch the board. The lead can use another model for each job.
+
+Or chain them yourself: Claude plans it, Codex builds it, Grok picks it apart.
+
+## Max out every plan.
+
+<picture>
+  <source srcset=".github/readme/maxout-still.webp" media="(prefers-reduced-motion: reduce)">
+  <img src=".github/readme/maxout.webp" width="100%" alt="The agents fill up Higgsfield, FLORA, Kie.ai, Magnific, Runway and fal, one after the other">
+</picture>
+
+Higgsfield, FLORA, Kie.ai, Magnific, whatever you pay for. You okay the cost, your agents put the credits to work, and it all lands in one **Studio**.
 
 ## Tell them once.
 
@@ -85,11 +113,13 @@ Something not working? `npm run doctor` says what it found on this Mac.
 
 **Bring your own.** An agent that speaks the open [Agent Client Protocol](https://agentclientprotocol.com) can join with a [short entry in the settings file](docs/config.md#add-an-agent). OpenCode, Cursor, GitHub Copilot CLI and Goose all speak it. They have not been tried here yet, so tell us how it goes.
 
+**Already on T3 Code or OpenCode?** Keep them, and mix them with this. [Here is how they fit together](docs/faq.md#how-is-it-different-from-t3-code-or-opencode).
+
 ## Start small. Add parts when you want them.
 
 <img src=".github/readme/parts.webp" width="100%" alt="The welcome: pick your parts, each with a switch">
 
-Chats, your agents and the shared memory are always there. On a new Mac everything else is off until you switch it on.
+Chats, your agents and the shared memory are always there. On a new Mac everything else is off until you switch it on. Missing one? Fork it and build your own.
 
 | Part | What it does |
 | --- | --- |
@@ -141,7 +171,7 @@ Small bug fixes and docs fixes are welcome. New features start as an idea, not a
 
 ## Why it's here
 
-abracadabra is what I use. A lot of people kept asking me for it, so I decided to share it. This is the version I feel like sharing.
+abracadabra is just how I work. A lot of people kept asking me for it, so I decided to share it. My own version is a bit different, but this one is a good starting point for many.
 
 It's not finished, far from it. I'll keep updating it and push to the repo as we go.
 

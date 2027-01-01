@@ -17,7 +17,7 @@ import { writeWhole } from "./write.mjs";
 
 /** Every part: what it is, and in a few words what it needs. The steps are in its guide (web/ui/part-guides.js). */
 export const PARTS = [
-  { id: "studio", name: "Studio", about: "Make pictures, video and sound.", needs: "a Kie.ai or Higgsfield account" },
+  { id: "studio", name: "Studio", about: "Make pictures, video and sound.", needs: "Higgsfield, Kie.ai, FLORA or similar" },
   { id: "socials", name: "Socials", about: "Read feeds, draft posts, send on your yes.", needs: "keys to post and to read feeds" },
   { id: "analytics", name: "Analytics", about: "Your visitors, search and ads as reports.", needs: "Google, Meta Ads or Promptwatch" },
   { id: "team", name: "Team inbox", about: "Mail and requests arrive as tasks.", needs: "an AgentMail key and luck, gl lol" },

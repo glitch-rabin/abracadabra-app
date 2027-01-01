@@ -1,6 +1,6 @@
 # abracadabra docs
 
-Start with the [README](../README.md). Then:
+Start with the [README](../README.md), also in [简体中文](../README.zh-CN.md), [日本語](../README.ja.md) and [한국어](../README.ko.md). Then:
 
 | Page | What is in it |
 | --- | --- |
